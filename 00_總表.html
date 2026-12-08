@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KTone VB6 轉換評估總表</title><style>
+:root{--bg:#ffffff;--ink:#1f2328;--muted:#59636e;--line:#d1d9e0;--head:#f6f8fa;--accent:#0969da;--band:#eef4fb}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#3d444d;--head:#151b23;--accent:#4493f8;--band:#132339}}
+:root[data-theme="dark"]{--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#3d444d;--head:#151b23;--accent:#4493f8;--band:#132339}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Microsoft JhengHei','PingFang TC',sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 80px}
+nav.toc{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+nav.toc a{color:var(--accent);text-decoration:none}
+nav.toc a.cur{font-weight:bold;text-decoration:underline}
+details.full{margin-top:36px;border:1px solid var(--line);border-radius:6px;padding:8px 14px}
+details.full summary{cursor:pointer;font-size:17px;font-weight:bold;color:var(--accent)}
+@media print{details.full{border:none}}
+h1{font-size:26px;margin:8px 0 4px} h2{font-size:21px;margin:28px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+h3{font-size:18px;margin:22px 0 8px} h4,h5,h6{font-size:16px;margin:16px 0 6px}
+section.prog{border-top:4px solid var(--accent);margin-top:48px;padding-top:4px;scroll-margin-top:48px}
+section.prog > h2:first-child{border:none;font-size:24px}
+.tw{overflow-x:auto;max-width:100%;margin:8px 0}
+table{border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top}
+th{background:var(--head)}
+code{font-family:Consolas,monospace;font-size:.9em;background:var(--head);padding:0 3px;border-radius:3px}
+pre{background:var(--head);padding:10px;overflow-x:auto}
+blockquote{margin:10px 0;padding:6px 12px;border-left:4px solid var(--accent);background:var(--band)}
+li.sub{margin-left:20px;list-style:circle}
+a{color:var(--accent)}
+.back{font-size:13px;margin-top:16px}
+figure.scr{margin:18px 0 30px}
+figure.scr figcaption{margin-bottom:6px;font-size:15px}
+.scroll{overflow-x:auto;max-width:100%;padding:2px 6px 8px 0}
+.note{color:var(--muted);font-size:13px}
+.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:14px;border:1px solid var(--line)}
+.badge.cls-b{background:#fff4d6;color:#7a5200;border-color:#e8c870}
+.badge.cls-c{background:#ffe1e1;color:#8a1f1f;border-color:#e8a0a0}
+.hid{display:none!important}
+.c:hover{outline:none!important}
+@media print{nav.toc{display:none} section.prog{break-before:page}}
+
+nav.toc .sep{color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 4px;font-size:15px}
+.flow a{border:1px solid var(--line);border-radius:6px;padding:4px 10px;text-decoration:none;background:var(--band)}
+.flow .ar{color:var(--muted)}
+</style></head><body>
+<nav class="toc"><a href="00_總表.html" class=cur><b>總表</b></a><a href="IVM010.html">IVM010</a><a href="IVM020.html">IVM020</a><a href="IVM0201.html">IVM0201</a><a href="IVM040.html">IVM040</a><a href="IVM0405.html">IVM0405</a><a href="IVM0405_1.html">IVM0405_1</a><a href="IVM050.html">IVM050</a><a href="STB010.html">STB010</a><a href="STB020.html">STB020</a><a href="IVM0205.html">IVM0205</a><a href="IVP050.html">IVP050</a><a href="IVM100.html">IVM100</a><a href="IVP320.html">IVP320</a><span class="sep">｜業務鏈：</span><a href="IVM120.html">IVM120</a><a href="IVM110.html">IVM110</a><a href="IVP070.html">IVP070</a><a href="IVP100.html">IVP100</a></nav><main><h1>KTone VB6 轉換前評估總表 (2026-12-01)</h1>
+<p>依 vb6-menucloud 規範分析，<strong>只寫說明檔，沒有改任何 C# / .vue</strong>。本機資料庫只做唯讀查詢 (sqlcmd 查欄位 / PK / SP 原始碼)，沒有執行 SP、沒有寫入。</p>
+<p>原始碼：<code>D:\OFFICE_WORK\KTone\SOURCE\SOURCE(NEO)\&lt;代號&gt;</code>；STB010 用 <code>SOURCE(NEO)(KTONE)(fix)\STB010\2021\10\05</code> (NEO 沒有 STB010)。</p>
+<h3>2a. 不用修改公版 - 沒有問題</h3>
+<p>(無。12 支都有要先確認的事項)</p>
+<h3>2b. 不用修改公版 - 有問題</h3>
+<div class="tw"><table><thead><tr><th>代號</th><th>程式名稱</th><th>建議公版</th><th>問題項目摘要</th><th>說明檔</th></tr></thead><tbody><tr><td>IVM010</td><td>二/三聯式發票購買資料維護</td><td>CRUD (+子功能拆 BATCH)</td><td>新增寫 N 筆 INVSAL_D 需新 SP (交易)；配號 / 調撥 / 移轉下月要拆成 3 支 BATCH (不拆就變 C)；VB6 實體刪除與 CHANG_ID 規則衝突；新增不寫 ISSUE_MON (NULL) 可能配不到號；有 2020 版 (多很多功能、依賴本機不存在的表 / SP)，建議以 NEO 版為準</td><td><a href="IVM010.html">IVM010</a></td></tr><tr><td>IVM020</td><td>發票領用資料維護</td><td>CRUD (只開修改 / 刪除)</td><td>與 IVM0201 重複，IVM020 還用不用；「刪除」實為 UPDATE 清除領用且不處理 INVSAL_I；UPDATE / 檢查沒帶 STORE_NO</td><td><a href="IVM020.html">IVM020</a> (第 9 節為四支比較)</td></tr><tr><td>IVM0201</td><td>發票領用資料維護 (新版)</td><td>CRUD_BATCH (翻頁 + 6 個動作)</td><td>狀態公式寫死 250 張 (手開應 50)；清除領用實體刪除 INVSAL_I (有 CHANG_ID) 且無交易；CASE + RIGHT() 要改 C# 計算；動作權限 M → E</td><td><a href="IVM0201.html">IVM0201</a></td></tr><tr><td>IVM040</td><td>二、三聯式手開票資料檔-整本</td><td>CRUD (INVHAND_H + grid INVHAND_D)</td><td>公版無欄位連動 → 改為新增時後端產生空白明細、存檔後逐列修改 (不接受就變 C)；INVHAND_H 實體刪除要改軟刪除；改明細刪再寫 50~250 筆，是否新寫 SP；Crystal 列印 / 掃描器不轉</td><td><a href="IVM040.html">IVM040</a></td></tr><tr><td>IVM0405</td><td>手開發票資料檔-補開</td><td>CRUD 單筆 + 新 SP</td><td>一次存檔動 TD/TR/TP/TL/VAT_H 五表，需新寫 sp_IVM0405_SAVE；TD 軟刪除但 VAT_H 刪不刪要決定；VB6 修改時用新號碼刪 VAT_H (錯誤)；發票重覆 / 往回開檢查已被停用</td><td><a href="IVM0405.html">IVM0405</a></td></tr><tr><td>IVM0405_1</td><td>手開發票資料檔-補開 (選單複本)</td><td>同 IVM0405</td><td>VB6 實際執行 IVM0405.EXE；網頁版要選：A 共用 /api/IVM0405 (薄 .vue，id 寫死 ivm0405，否則 ProgramId 檢查回 403) / B 另開 Controller 用自己權限 / C 網頁不提供</td><td><a href="IVM0405_1.html">IVM0405_1</a></td></tr><tr><td>IVM050</td><td>發票編箱資料維護</td><td>CRUD (仿 PDM710 GROUP BY 表頭)</td><td>整批輸入、續編 / 取消續編要改寫 (存檔時展開)；BOX INSERT 缺 CHANG_ID、軟 / 實體刪除混用；UPDATE 非完整 PK、取號 NULL 疑慮；若要求掃描當下即時顯示迄號 → 變 C</td><td><a href="IVM050.html">IVM050</a></td></tr><tr><td>STB010</td><td>進銷存日結作業 (實為發票日結)</td><td>BATCH</td><td>實體暫存表 TMPTD / INV_TMP + UPDATE…FROM，需新寫 sp_STB010_DAILY；本機缺 fn_SplitIDList、sp_STB010_LAST_NO 參數數不符；3 顆附加按鈕拆新程式；APDAY 寫錯欄位 (蓋掉 SAB020 時間) 且 INSERT 缺 ACCT_NO；天數上限待定；<strong>STB 無路由</strong></td><td><a href="STB010.html">STB010</a></td></tr><tr><td>STB020</td><td>月結作業 (實為發票月結)</td><td>BATCH (照 SAB030)</td><td>動態表 INVMON_H_yyyymm + 逐捲 SP，需新寫外殼 SP、Gateway 帳號要 CREATE TABLE 權限；INV_CHG 只處理第一筆 / 語法錯 / 二收段永遠 Rollback；DELETE 沒店別條件、APDAY 欄位寫錯；<strong>STB 無路由</strong></td><td><a href="STB020.html">STB020</a></td></tr></tbody></table></div>
+<h3>2c. 需要修改公版 - 問題項目</h3>
+<div class="tw"><table><thead><tr><th>代號</th><th>程式名稱</th><th>建議公版</th><th>公版需修改項目</th><th>其他問題</th><th>說明檔</th></tr></thead><tbody><tr><td>IVM0205</td><td>發票領用 / 繳回資料維護</td><td>新公版「單筆即時輸入 (SCAN)」</td><td>輸入時即時帶出迄號、依台號隱藏欄位、密碼欄位型態、存完自動清空</td><td>自營員編密碼錯照樣存檔；繳回編號 MAX + LEFT() 取號會重號；INSERT + UPDATE 無交易</td><td><a href="IVM0205.html">IVM0205</a></td></tr><tr><td>IVP050</td><td>未繳回發票明細 (實為掃描登錄繳回)</td><td>新公版 SCAN (與 IVM0205 共用)</td><td>同 IVM0205 (掃描即時處理)；若接受 BATCH 公版 + refresh 兩段式操作可降為 B</td><td><strong>IVP 無路由</strong>；查詢 / UPDATE 不分店、沒寫 EDIT_DATE / EUSER_NO / SEND_FLAG</td><td><a href="IVP050.html">IVP050</a></td></tr><tr><td>IVM100</td><td>銷貨退回折讓單資料檔</td><td>CRUD + 動作鈕</td><td>CRUD 缺自訂動作鈕 (作廢 / 取消作廢)；明細即時帶值算稅；證明單固定格式輸出。若接受「作廢拆 CRUD_BATCH (如 PDM090U)、單據改一般表格匯出、稅額存檔時後端算」可降為 B</td><td>跨資料庫 EINVOICE..ALLOWANCE (Gateway 是否允許未知、KTON 說明無此表)；VB6 主檔合計寫回錯誤 (改正後與舊資料不同)</td><td><a href="IVM100.html">IVM100</a></td></tr><tr><td>IVP320</td><td>電子發票補印</td><td>REPORT + 列動作 / 單據列印</td><td>公版缺單筆補印動作、證明聯 PDF / QR 列印格式</td><td>序列埠收據機 + encrypt.exe / WPOCmd.dll 網頁做不到；<strong>IVP 無路由</strong>；VB6 迄日寫錯、用 TOP；原始碼寫死 AES 金鑰與別家客戶核准文號 (應改放 Local.json / 環境變數)</td><td><a href="IVP320.html">IVP320</a></td></tr></tbody></table></div>
+<h3 id="chain">業務鏈：二收彙開 → 月結 → 分攤 → 申報 / 對帳 (2026-12-08 加入)</h3><p>除了 STB020，這 4 支<b>不在 E00 選單清單</b> (屬 EG 子選單)，因為和 STB020 月結前後相連，一併列出供評估。轉換和測試要照下面順序。</p><div class="flow"><a href="IVM120.html">IVM120</a><span class="ar">→</span><a href="STB020.html">STB020</a><span class="ar">→</span><a href="IVM110.html">IVM110</a><span class="ar">→</span><a href="IVP070.html">IVP070</a><span class="ar">/</span><a href="IVP100.html">IVP100</a></div><div class="tw"><table><thead><tr><th>代號</th><th>選單</th><th>程式名稱</th><th>分類</th><th>建議公版</th><th>讀 / 寫的資料</th></tr></thead><tbody><tr><td><a href="IVM120.html">IVM120</a></td><td>EG2</td><td>二收彙開金額調整資料檔</td><td><span class="badge cls-b">B. 不用修改公版 - 有問題</span></td><td>CRUD + 新 SP</td><td>寫 INVCHG_H / D / N (假換開交易)</td></tr><tr><td><a href="STB020.html">STB020</a></td><td>ED0</td><td>月結作業 (實為發票月結)</td><td><span class="badge cls-b">B. 不用修改公版 - 有問題</span></td><td>BATCH (照 SAB030)</td><td>讀 INVCHG_*，彙總寫 INVMON_CHG 等月結表</td></tr><tr><td><a href="IVM110.html">IVM110</a></td><td>EG3</td><td>二收彙開調整機台作業</td><td><span class="badge cls-b">B. 不用修改公版 - 有問題 (UI 要改寫)</span></td><td>CRUD (主檔 + grid) + 新 SP</td><td>讀 INVMON_CHG，分攤寫 VAT_D.CNINV_*、INVMON_ADJUST</td></tr><tr><td><a href="IVP070.html">IVP070</a></td><td>EG5</td><td>營業人使用二聯式收銀機統一發票明細表</td><td><span class="badge cls-c">C. 需要修改公版</span></td><td>REPORT + 固定格式輸出</td><td>讀 VAT_D / VAT_R / INVMON_SPACE，印國稅局申報明細表</td></tr><tr><td><a href="IVP100.html">IVP100</a></td><td>EG1</td><td>樓面收銀結帳總表-月</td><td><span class="badge cls-c">C. 需要修改公版 (可降為 B，見下)</span></td><td>REPORT + 固定格式 xlsx</td><td>讀 SAP040_DN / INVMON_CHG / SGLCHK，產生樓面對帳 Excel</td></tr></tbody></table></div>
+<h3>共通要決定的事</h3>
+<div class="tw"><table><thead><tr><th>項目</th><th>影響程式</th><th>說明</th></tr></thead><tbody><tr><td>路由</td><td>IVP050、IVP320、STB010、STB020</td><td><code>src/router/index.js</code> 只掃 <code>{PDM,SHM,IVM,SAB,SAP,SHP,VPM,SMS,SMP}</code>，要加 IVP、STB (共用檔，一行)</td></tr><tr><td>SCAN 公版</td><td>IVM0205、IVP050 (IVM050、IVM040 若要即時也會用到)</td><td>是否新增「單筆即時輸入」公版，或接受兩段式操作</td></tr><tr><td>SEND_FLAG / CHANG_ID</td><td>IVM020 系列、IVP050、STB010/020</td><td>異動 INVSAL_D / INVSAL_H 多數沒寫 SEND_FLAG、沒過濾 CHANG_ID</td></tr><tr><td>INVSAL_I 刪除方式</td><td>IVM0201、IVM0205</td><td>改軟刪除的話 IVM0205 新增要改成復活</td></tr><tr><td>新寫 SP</td><td>IVM010、IVM040、IVM0405、STB010、STB020</td><td>Gateway 無交易、不能暫存表 / 函式，多表寫入要包 SP</td></tr><tr><td>掃描器 / 印表機</td><td>IVM0205、IVP050、IVM040、IVP320</td><td>COM 埠掃描器改 USB 鍵盤模擬；收據機列印網頁做不到</td></tr><tr><td>共用邏輯</td><td>發票相關各支</td><td>建議 <code>_LDN/Common/InvoiceUtil.cs</code> (號碼拆解、迄號、期別、KIND_FLAG)，不算改公版</td></tr><tr><td>KTON 文件錯誤</td><td>IVM040、IVM0405</td><td>INVHAND_H PK 列了不存在的 SEQ；VAT_H PK 列 INV_DATE (實際 SAL_DATE)；本機 INVSAL_H / INVSAL_D 等表都沒建 PK</td></tr></tbody></table></div></main></body></html>
