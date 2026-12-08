@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><!--APEXE_FRAME--><script>if(window.top===window.self){var n=decodeURIComponent(location.pathname.split("/").pop().replace(/\.html$/i,""));location.replace("00_%E7%B8%BD%E8%A1%A8.html#p="+encodeURIComponent(n)+(location.hash?encodeURIComponent(location.hash):""));}</script><!--/APEXE_FRAME--><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>STB010 轉換評估</title><style>
 :root{--bg:#ffffff;--ink:#1f2328;--muted:#59636e;--line:#d1d9e0;--head:#f6f8fa;--accent:#0969da;--band:#eef4fb}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#3d444d;--head:#151b23;--accent:#4493f8;--band:#132339}}
@@ -73,7 +73,7 @@ nav.toc .sep{color:var(--muted)}
 .flow a{border:1px solid var(--line);border-radius:6px;padding:4px 10px;text-decoration:none;background:var(--band)}
 .flow .ar{color:var(--muted)}
 </style></head><body>
-<nav class="toc"><a href="00_總表.html"><b>總表</b></a><a href="IVM010.html">IVM010</a><a href="IVM020.html">IVM020</a><a href="IVM0201.html">IVM0201</a><a href="IVM040.html">IVM040</a><a href="IVM0405.html">IVM0405</a><a href="IVM0405_1.html">IVM0405_1</a><a href="IVM050.html">IVM050</a><a href="STB010.html" class=cur>STB010</a><a href="STB020.html">STB020</a><a href="IVM0205.html">IVM0205</a><a href="IVP050.html">IVP050</a><a href="IVM100.html">IVM100</a><a href="IVP320.html">IVP320</a><span class="sep">｜業務鏈：</span><a href="IVM120.html">IVM120</a><a href="IVM110.html">IVM110</a><a href="IVP070.html">IVP070</a><a href="IVP100.html">IVP100</a></nav><main><h1>STB010 進銷存日結作業 (實際內容：發票日結)</h1><p><span class="badge cls-b">B. 不用修改公版 - 有問題</span></p><p class="note">畫面由 VB6 .frm 設計時屬性還原 (已隱藏設計時 Visible=False 的元件)，不是實際執行截圖；Grid 欄位若在執行時設定則顯示空白表格。Ctrl + 滾輪可放大縮小。</p><h2>程式用途</h2>
+<main><h1>STB010 進銷存日結作業 (實際內容：發票日結)</h1><p><span class="badge cls-b">B. 不用修改公版 - 有問題</span></p><p class="note">畫面由 VB6 .frm 設計時屬性還原 (已隱藏設計時 Visible=False 的元件)，不是實際執行截圖；Grid 欄位若在執行時設定則顯示空白表格。Ctrl + 滾輪可放大縮小。</p><h2>程式用途</h2>
 <p><b>發票日結：把每天的收銀交易整理成發票申報資料 (名稱是「進銷存日結」，實際內容是發票)。</b>依店別、日期區間逐日處理：由收銀交易 (TD / TL，含補登 SC) 產生非二收發票明細 VAT_H、每卷發票的起訖與金額 VAT_D、作廢 VAT_R、VAT_I；與收銀結帳總表比對差額；最後更新 APDAY 的發票日結日。</p>
 <ul>
 <li>檢查「沒有購買資料卻使用的發票」寫到 VAT_D_ERR，另有查詢 / Excel。</li>

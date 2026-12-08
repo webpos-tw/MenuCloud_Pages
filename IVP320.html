@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><!--APEXE_FRAME--><script>if(window.top===window.self){var n=decodeURIComponent(location.pathname.split("/").pop().replace(/\.html$/i,""));location.replace("00_%E7%B8%BD%E8%A1%A8.html#p="+encodeURIComponent(n)+(location.hash?encodeURIComponent(location.hash):""));}</script><!--/APEXE_FRAME--><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IVP320 轉換評估</title><style>
 :root{--bg:#ffffff;--ink:#1f2328;--muted:#59636e;--line:#d1d9e0;--head:#f6f8fa;--accent:#0969da;--band:#eef4fb}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#3d444d;--head:#151b23;--accent:#4493f8;--band:#132339}}
@@ -73,7 +73,7 @@ nav.toc .sep{color:var(--muted)}
 .flow a{border:1px solid var(--line);border-radius:6px;padding:4px 10px;text-decoration:none;background:var(--band)}
 .flow .ar{color:var(--muted)}
 </style></head><body>
-<nav class="toc"><a href="00_總表.html"><b>總表</b></a><a href="IVM010.html">IVM010</a><a href="IVM020.html">IVM020</a><a href="IVM0201.html">IVM0201</a><a href="IVM040.html">IVM040</a><a href="IVM0405.html">IVM0405</a><a href="IVM0405_1.html">IVM0405_1</a><a href="IVM050.html">IVM050</a><a href="STB010.html">STB010</a><a href="STB020.html">STB020</a><a href="IVM0205.html">IVM0205</a><a href="IVP050.html">IVP050</a><a href="IVM100.html">IVM100</a><a href="IVP320.html" class=cur>IVP320</a><span class="sep">｜業務鏈：</span><a href="IVM120.html">IVM120</a><a href="IVM110.html">IVM110</a><a href="IVP070.html">IVP070</a><a href="IVP100.html">IVP100</a></nav><main><h1>IVP320 電子發票補印</h1><p><span class="badge cls-c">C. 需要修改公版</span></p><p class="note">畫面由 VB6 .frm 設計時屬性還原 (已隱藏設計時 Visible=False 的元件)，不是實際執行截圖；Grid 欄位若在執行時設定則顯示空白表格。Ctrl + 滾輪可放大縮小。</p><h2>程式用途</h2>
+<main><h1>IVP320 電子發票補印</h1><p><span class="badge cls-c">C. 需要修改公版</span></p><p class="note">畫面由 VB6 .frm 設計時屬性還原 (已隱藏設計時 Visible=False 的元件)，不是實際執行截圖；Grid 欄位若在執行時設定則顯示空白表格。Ctrl + 滾輪可放大縮小。</p><h2>程式用途</h2>
 <p><b>重新列印電子發票證明聯 (補印)。</b>選一筆收銀交易 → 用門市的電子發票收據機 (序列埠) 印出證明聯：期別、字軌號碼、隨機碼、總計、買賣方統編、一維條碼、兩個 QR Code，接著印交易明細。</p>
 <ul>
 <li>只讀交易資料 (TD / TR / TP)，不寫任何資料表 (沒有補印紀錄)。</li>
