@@ -1,0 +1,134 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><!--APEXE_FRAME--><script>if(window.top===window.self){var n=decodeURIComponent(location.pathname.split("/").pop().replace(/\.html$/i,""));location.replace("00_%E7%B8%BD%E8%A1%A8.html#p="+encodeURIComponent(n)+(location.hash?encodeURIComponent(location.hash):""));}</script><!--/APEXE_FRAME--><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDM540 轉換評估</title><style>
+:root{--bg:#ffffff;--ink:#1f2328;--muted:#59636e;--line:#d1d9e0;--head:#f6f8fa;--accent:#0969da;--band:#eef4fb}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#3d444d;--head:#151b23;--accent:#4493f8;--band:#132339}}
+:root[data-theme="dark"]{--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#3d444d;--head:#151b23;--accent:#4493f8;--band:#132339}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Microsoft JhengHei','PingFang TC',sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 80px}
+nav.toc{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+nav.toc a{color:var(--accent);text-decoration:none}
+nav.toc a.cur{font-weight:bold;text-decoration:underline}
+details.full{margin-top:36px;border:1px solid var(--line);border-radius:6px;padding:8px 14px}
+details.full summary{cursor:pointer;font-size:17px;font-weight:bold;color:var(--accent)}
+@media print{details.full{border:none}}
+h1{font-size:26px;margin:8px 0 4px} h2{font-size:21px;margin:28px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+h3{font-size:18px;margin:22px 0 8px} h4,h5,h6{font-size:16px;margin:16px 0 6px}
+section.prog{border-top:4px solid var(--accent);margin-top:48px;padding-top:4px;scroll-margin-top:48px}
+section.prog > h2:first-child{border:none;font-size:24px}
+.tw{overflow-x:auto;max-width:100%;margin:8px 0}
+table{border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top}
+th{background:var(--head)}
+code{font-family:Consolas,monospace;font-size:.9em;background:var(--head);padding:0 3px;border-radius:3px}
+pre{background:var(--head);padding:10px;overflow-x:auto}
+blockquote{margin:10px 0;padding:6px 12px;border-left:4px solid var(--accent);background:var(--band)}
+li.sub{margin-left:20px;list-style:circle}
+a{color:var(--accent)}
+.back{font-size:13px;margin-top:16px}
+figure.scr{margin:18px 0 30px}
+figure.scr figcaption{margin-bottom:6px;font-size:15px}
+.scroll{overflow-x:auto;max-width:100%;padding:2px 6px 8px 0}
+.note{color:var(--muted);font-size:13px}
+.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:14px;border:1px solid var(--line)}
+.badge.cls-b{background:#fff4d6;color:#7a5200;border-color:#e8c870}
+.badge.cls-c{background:#ffe1e1;color:#8a1f1f;border-color:#e8a0a0}
+.hid{display:none!important}
+.c:hover{outline:none!important}
+@media print{nav.toc{display:none} section.prog{break-before:page}}
+
+
+.win{display:inline-block;border:1px solid #0a246a;box-shadow:2px 2px 6px rgba(0,0,0,.3);background:#d4d0c8;vertical-align:top}
+.tb{background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;font:bold 12px 'PMingLiU',serif;padding:3px 6px;height:18px;white-space:nowrap;overflow:hidden}
+.menu{background:#d4d0c8;font:12px 'PMingLiU',serif;padding:2px 6px;border-bottom:1px solid #fff;color:#000}
+.menu span{margin-right:12px}
+.cl{position:relative;overflow:hidden;color:#000;font:12px 'PMingLiU',serif}
+.c{position:absolute;box-sizing:border-box;overflow:hidden;white-space:nowrap;line-height:1.2}
+.c:hover{outline:2px solid #ff6a00;z-index:50}
+.t-Frame{border:2px groove #fff;padding-top:6px;overflow:visible}
+.t-Frame.nob{border:none}
+.fcap{position:absolute;top:-9px;left:6px;background:inherit;padding:0 2px}
+.t-CommandButton,.t-SSCommand{border:2px outset #fff;background:#d4d0c8;display:flex;align-items:center;justify-content:center;white-space:normal;text-align:center}
+.t-TextBox,.t-TextPlusBox,.t-MaskEdBox,.t-ComboBox,.t-ListBox,.t-RichTextBox,.t-DataCombo{border:2px inset #fff;background:#fff;padding:1px 3px}
+.t-ComboBox{padding-right:18px}.dd{position:absolute;right:0;top:0;bottom:0;width:16px;background:#d4d0c8;border-left:1px solid #888;font-size:9px;display:flex;align-items:center;justify-content:center}
+.t-Label{background:transparent;white-space:normal}.t-Label.bd{border:1px solid #808080}
+.box,.rad{display:inline-block;width:11px;height:11px;border:1px solid #444;background:#fff;margin-right:3px;font-size:9px;line-height:11px;text-align:center;vertical-align:middle}
+.rad{border-radius:50%}
+.t-TDBGrid,.t-MSFlexGrid,.t-MSHFlexGrid,.t-DataGrid{border:2px inset #fff;background:#fff}
+.gt{border-collapse:collapse}.gt th{background:#d4d0c8;border:1px solid #808080;font-weight:normal;padding:1px 8px}
+.gnote{color:#888;padding:4px}
+.t-ProgressBar{border:1px inset #fff;background:#fff}.pb{width:35%;height:100%;background:#0a246a}
+.t-StatusBar{border-top:1px solid #808080;display:flex}.pn{border:1px inset #fff;margin:1px;padding:1px 3px;overflow:hidden}
+.t-PictureBox{border:2px inset #fff}
+.ln{position:absolute;background:#808080}
+.hid{opacity:.45;outline:1px dashed #d00;outline-offset:-1px}
+.hid-off .hid{display:none}
+.dis{color:#808080!important}
+.t-MonthView,.t-ListView,.t-TreeView{border:2px inset #fff;background:#fff}
+.t-Shape{border:1px solid #000;background:transparent}
+.unk{color:#a00;font-size:10px}
+.img{color:#888;font-size:10px}</style></head><body>
+<main><h1>PDM540 對帳單備註資料維護</h1><p><span class="badge cls-b">B. 不用修改公版 - 有問題</span></p><p class="note">畫面由 VB6 .frm 設計時屬性還原 (已隱藏設計時 Visible=False 的元件)，不是實際執行截圖；Grid 欄位若在執行時設定則顯示空白表格。Ctrl + 滾輪可放大縮小。</p><h2>程式用途</h2>
+<p><b>維護對帳單 / 單據下方可選用的備註文字。</b>只讀寫 MEMO 一張表；SHP090 報表從 MEMO 選備註列印。</p>
+<ul>
+<li>每筆備註有一個序號 (新增時自動取「目前最大序號 + 1」，含已刪除) 與最多 3 行、400 位元組的內容。</li>
+<li>備註內容不可空白、不可超過 3 行；半形 ' " 自動轉成全形。</li>
+<li>刪除為軟刪除 (CHANG_ID = 'D')；可首筆 / 上筆 / 下筆 / 末筆翻頁與查詢。</li>
+<li>VB6 的 3 行包含自動折行，網頁版只算換行；通用列印網頁版不提供。</li>
+<li>已由 _Vincent\PDM540 (CRUD 公版，PDM540Controller) 與 views\PDM540.vue 轉換完成。</li>
+</ul><h2>VB6 畫面</h2><figure class="scr"><figcaption><b>frmPDM540</b>　單據備註資料維護(PDM540)</figcaption><div class="scroll"><div class="win"><div class="tb" style="width:782px">單據備註資料維護(PDM540)</div><div class="cl" style="width:794px;height:575px;background:#d4d0c8"><div class="c t-PictureBox" style="left:0px;top:0px;width:800px;height:600px;background:#ffc080"><div class="c t-PictureBox dis" style="left:50px;top:145px;width:686px;height:166px"><div class="c t-Label" style="left:245px;top:114px;width:161px;height:21px;color:#000000;font-family:'標楷體','PMingLiU',serif;font-size:19.0px;text-align:left"></div><div class="c t-Label" style="left:16px;top:18px;width:106px;height:23px;background:#e0e0e0;color:#0000ff;font-family:'標楷體','PMingLiU',serif;font-size:19.0px;text-align:center">序    號</div><div class="c t-Label" style="left:16px;top:56px;width:106px;height:23px;background:#e0e0e0;font-family:'標楷體','PMingLiU',serif;font-size:19.0px;text-align:center">備註內容</div><div class="c t-PictureBox dis" style="left:14px;top:237px;width:267px;height:36px"></div><div class="c t-TextPlusBox" style="left:128px;top:17px;width:70px;height:27px;font-family:'細明體','PMingLiU',serif;font-size:19.0px;text-align:left">123456</div><div class="c t-TextBox" style="left:16px;top:88px;width:652px;height:56px;font-family:'細明體','PMingLiU',serif;font-size:16.0px;text-align:left">frmPDM540.frx</div></div><div class="c t-CommandButton dis" style="left:80px;top:502px;width:88px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>新增 F5</span></div><div class="c t-CommandButton dis" style="left:168px;top:502px;width:88px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>修改 F6</span></div><div class="c t-CommandButton dis" style="left:256px;top:502px;width:88px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>刪除 F7</span></div><div class="c t-CommandButton dis" style="left:344px;top:502px;width:88px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>查詢 F8</span></div><div class="c t-CommandButton dis" style="left:432px;top:502px;width:88px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>確認 F9</span></div><div class="c t-CommandButton dis" style="left:520px;top:502px;width:88px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>取消Esc</span></div><div class="c t-CommandButton dis" style="left:608px;top:502px;width:88px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:13.0px"><span>列印報表F10</span></div><div class="c t-CommandButton" style="left:256px;top:525px;width:88px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>首筆Hom</span></div><div class="c t-CommandButton" style="left:344px;top:525px;width:88px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>末筆End</span></div><div class="c t-CommandButton" style="left:432px;top:525px;width:88px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>上筆 PU</span></div><div class="c t-CommandButton" style="left:520px;top:525px;width:88px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>下筆 PD</span></div><div class="c t-Frame nob" style="left:0px;top:0px;width:800px;height:34px"><div class="c t-Label" style="left:130px;top:3px;width:224px;height:27px;color:#000000;font-family:'標楷體','PMingLiU',serif;font-size:27.0px;text-align:left">單據備註資料維護</div><div class="c t-Label bd" style="left:686px;top:5px;width:106px;height:24px;font-family:'細明體','PMingLiU',serif;font-size:19.0px;text-align:left">1234567890</div><div class="c t-Label hid" style="left:634px;top:8px;width:44px;height:22px;color:#ff0000;font-family:'細明體','PMingLiU',serif;font-size:19.0px;text-align:center">1234</div><div class="c t-Image" style="left:4px;top:-1px;width:113px;height:34px"><span class="img">圖</span></div></div><div class="c t-CommandButton" style="left:608px;top:525px;width:88px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>離開F12</span></div></div><div class="c t-StatusBar" style="left:0px;top:548px;width:794px;height:27px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span class="pn" style="width:82px">訊息</span><span class="pn" style="width:706px"></span><span class="pn" style="width:76px">Ins</span><span class="pn" style="width:76px">Num</span><span class="pn" style="width:76px">Caps</span><span class="pn" style="width:204px"></span><span class="pn" style="width:0px"></span></div></div></div></div></figure>
+<figure class="scr"><figcaption><b>frmPrint</b>　列印</figcaption><div class="scroll"><div class="win"><div class="tb" style="width:782px">列印</div><div class="cl" style="width:794px;height:575px;background:#d4d0c8"><div class="c t-PictureBox" style="left:0px;top:0px;width:794px;height:576px"><div class="c t-Label" style="left:12px;top:3px;width:194px;height:22px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px;text-align:left">請選取欲列印之條件</div><div class="c t-Label" style="left:12px;top:432px;width:146px;height:24px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px;text-align:left">請輸入報表抬頭</div><div class="c t-Label" style="left:568px;top:462px;width:20px;height:72px;font-family:'細明體','PMingLiU',serif;font-size:16.0px;font-weight:bold;text-align:left">列印順序</div><div class="c t-TDBGrid" style="left:6px;top:26px;width:784px;height:400px"><table class="gt"><tr><th>欄位名稱</th><th>印</th></tr></table></div><div class="c t-TDBGrid hid" style="left:52px;top:230px;width:324px;height:138px"><table class="gt"><tr><th>欄位名稱</th><th>印</th></tr></table></div><div class="c t-TextBox hid" style="left:8px;top:538px;width:502px;height:34px;font-family:'新細明體','PMingLiU',serif;font-size:16.0px;text-align:left"></div><div class="c t-CommandButton" style="left:610px;top:538px;width:90px;height:29px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>列印F10</span></div><div class="c t-TextBox" style="left:8px;top:458px;width:542px;height:76px;font-family:'細明體','PMingLiU',serif;font-size:12.0px;text-align:left">frmPrint.frx</div><div class="c t-TextBox" style="left:170px;top:429px;width:620px;height:27px;font-family:'細明體','PMingLiU',serif;font-size:19.0px;text-align:left"></div><div class="c t-CommandButton" style="left:518px;top:538px;width:90px;height:29px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>清除 F7</span></div><div class="c t-CommandButton" style="left:702px;top:538px;width:90px;height:29px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>離開F12</span></div><div class="c t-PictureBox hid" style="left:266px;top:198px;width:282px;height:66px;background:#400040"><div class="c t-Label" style="left:28px;top:20px;width:228px;height:22px;color:#ffff00;font-family:'細明體','PMingLiU',serif;font-size:16.0px;font-weight:bold;text-align:left">資料讀取中,請稍等...</div></div><div class="c t-ListBox dis" style="left:714px;top:458px;width:76px;height:76px"></div><div class="c t-ListBox dis" style="left:588px;top:458px;width:124px;height:76px"></div></div></div></div></div></figure>
+<figure class="scr"><figcaption><b>frmMemo</b>　單據備註資料查詢</figcaption><div class="scroll"><div class="win"><div class="tb" style="width:622px">單據備註資料查詢</div><div class="cl" style="width:634px;height:343px;background:#d4d0c8"><div class="c t-PictureBox" style="left:0px;top:0px;width:634px;height:344px"><div class="c t-Label" style="left:6px;top:6px;width:102px;height:23px;background:#e0e0e0;font-family:'標楷體','PMingLiU',serif;font-size:19.0px;text-align:center">序    號</div><div class="c t-TextPlusBox" style="left:112px;top:5px;width:72px;height:27px;font-family:'細明體','PMingLiU',serif;font-size:19.0px;text-align:left">123456</div><div class="c t-TDBGrid" style="left:4px;top:36px;width:626px;height:302px"><table class="gt"><tr><th>莆</th><th>序號</th><th>備註內容</th></tr></table></div></div></div></div></div></figure><h2>主要問題</h2><div class="tw"><table><thead><tr><th>#</th><th>現況</th><th>影響</th><th>建議 / 要問使用者</th></tr></thead><tbody><tr><td>Q1</td><td>VB6「不可超過 3 行」用 TextBox 行數，<strong>包含寬度自動折行</strong></td><td>網頁版只算 Enter 換行；一行很長不會被擋 (400 位元組上限仍有效)，印到對帳單可能超過 3 行</td><td>問：對帳單每行可印幾個字？要的話後端補「每行字數」檢查</td></tr><tr><td>Q2</td><td>MEMO 沒有 PK / 唯一索引；取號 MAX + 1</td><td>兩人同時新增可能產生相同 SEQ (VB6 相同)；新版「撞號重取 3 次」在沒有唯一鍵時不會觸發</td><td>建議 DB 補 SEQ PK (要使用者決定)</td></tr><tr><td>Q3</td><td>VB6 刪除只寫 <code>CHANG_ID = 'D'</code></td><td>新版依 CHANG_ID 規則多寫 SEND_FLAG 'N'、SEND_DATE ''、EUSER_NO、EDIT_DATE → 傳送程式會把刪除傳出去</td><td>確認傳送端會處理 MEMO 的刪除</td></tr><tr><td>Q4</td><td>列印 (frmPrint) 通用列印</td><td>新版不提供</td><td>請使用者把 POWNO_D 的 P 拿掉 (022 目前是 IP)</td></tr><tr><td>Q5</td><td>新增存檔後公版用畫面序號 refresh，但序號是後端產生</td><td>新版：refresh 且序號空白 → 回傳最後一筆</td><td>同時有人新增時會顯示別人那筆；可接受請確認</td></tr></tbody></table></div><h2>已轉換版本對照</h2><h4>9.1 位置與公版</h4>
+<div class="tw"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>後端目錄</td><td><code>D:\MenuCloud\MenuCloud_Source\MenuCloud_github\MenuCloud\_Vincent\PDM540\</code> (與開發資料夾 <code>MenuCloud\MenuCloud\_Vincent\PDM540\</code> 內容相同)</td></tr><tr><td>Controller</td><td><code>PDM540Controller</code> (<code>BaseApiCrudController</code>，GET / POST / PUT / DELETE)、<code>PDM540SearchController</code> (<code>BaseApiSearchController</code>)</td></tr><tr><td>SQL / 定義</td><td><code>PDM540_1_MEMO.cs</code> (SELECT / 狀態 / MAX(SEQ) / INSERT / UPDATE / 軟刪除)、<code>PDM540_FieldDefinition.cs</code> (SEQ 唯讀、DESCRIPTION <code>Chars = 400</code>、<code>MultiLines = 3</code>)、<code>PDM540_SearchSql.cs</code>、<code>PDM540_Util.cs</code> (ChgErrAscii、行數、翻頁條件)</td></tr><tr><td>前台</td><td><code>D:\MenuCloud\VITE\VITE_github\src\views\PDM540.vue</code> (<code>0_CRUD_view.vue</code>，Token SEQ)</td></tr><tr><td>公版</td><td>CRUD</td></tr></tbody></table></div>
+<h4>9.2 比 VB6 少的</h4>
+<ul><li>列印 frmPrint (Q4)。</li><li>3 行檢查不含自動折行 (Q1)。</li></ul>
+<h4>9.3 比 VB6 多 / 不一樣的</h4>
+<ul><li>登入者用 JWT (<code>ClaimTypes.NameIdentifier</code> / <code>sub</code>)，取不到就擋。</li><li>修改 / 刪除多檢查「序號不存在或已刪除」；修改不可改序號。</li><li>新增撞號重取 3 次；刪除依 CHANG_ID 規則寫 SEND_FLAG 等欄位 (Q3)。</li><li>新增後 refresh 序號空白時回傳最後一筆 (Q5)。</li></ul>
+<h4>9.4 看得出的錯誤或風險</h4>
+<div class="tw"><table><thead><tr><th>#</th><th>事實</th><th>風險</th></tr></thead><tbody><tr><td>R1</td><td>撞號重試只 <code>catch (Exception)</code> 與 <code>VerifySuccess</code> 失敗時重來；MEMO 沒有唯一鍵，重複 SEQ 的 INSERT 會成功</td><td>同時新增仍可能重複序號 (與 VB6 相同，Q2)</td></tr><tr><td>R2</td><td>新增後「refresh + 序號空白 → 最後一筆」</td><td>併發新增時畫面可能顯示別人的那筆 (Q5)</td></tr><tr><td>R3</td><td>修改 / 刪除沒有判斷 <code>affectedRows</code></td><td>DataCheck 與 UPDATE 之間被別人刪除時回成功 (機率低)</td></tr><tr><td>R4</td><td>實際接資料庫 / 前台測試狀況</td><td>未確認 (開發者說明檔也寫「尚未接資料庫與前台實測」)</td></tr></tbody></table></div><details class="full"><summary>完整分析內容 (說明檔全文，點開展開)</summary><ul><li>日期：2026/12/14</li><li>範圍：只分析、不轉換；沒有新增 / 修改任何 C# 或 .vue</li><li>狀態：已讀 VB6 原始碼 (NEO 版，並與 SOURCE 版比對)、已轉換的新版 (<code>_Vincent/PDM540</code>、<code>views/PDM540.vue</code>，含開發者說明檔 <code>Claude_PDM540_20261124.md</code>)，並用本機資料庫 (<code>sqlcmd</code>) 查了欄位、索引、筆數、APEXE、POWNO_D、引用 MEMO 的程式；<strong>沒有</strong>執行任何 SP 或寫入</li></ul>
+<hr>
+<h3>1. 基本資料</h3>
+<div class="tw"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>選單名稱 (APEXE)</td><td>AL0 對帳單備註資料維護</td></tr><tr><td>畫面 Caption</td><td>單據備註資料維護(PDM540) (執行時改成 APEXE 名稱 + 代號 + 版本)</td></tr><tr><td>VB6 專案 / EXE</td><td>專案 <code>PDM540</code>、<code>PDM540.exe</code>，版本 6.11.4</td></tr><tr><td>原始碼</td><td><code>D:\OFFICE_WORK\KTone\SOURCE\SOURCE(NEO)\Pdm540\</code> (沒有 fix 版)</td></tr><tr><td>其他版本</td><td><code>SOURCE\SOURCE\Pdm540\</code>：.vbp / .frm / .bas 內容與 NEO 版<strong>完全相同</strong></td></tr><tr><td>.vbp 列入 form</td><td>frmPDM540.frm (主畫面)、frmMemo.frm (查詢視窗)、frmPrint.frm (通用欄位選擇列印)</td></tr><tr><td>.vbp 列入 module</td><td>PDM540.bas (Module1)</td></tr><tr><td>VB6 類型</td><td>建檔 (AMDIP、首筆 / 上筆 / 下筆 / 末筆)，單一主表 MEMO，無明細，不分店</td></tr><tr><td>業務意義</td><td>對帳單 / 單據下方的備註文字 (序號 + 最多 3 行內容)；SHP090 的 frmMemo 讀 MEMO 讓使用者選備註印在報表上</td></tr><tr><td>其他</td><td>讀本機 <code>STORE.MDB</code> 只取連線、DATE_MODE；<strong>沒有</strong>用 STORE_NO / FLAG6</td></tr><tr><td>版本差異</td><td>新版說明檔寫的來源是 <code>D:\WEBPOS\KTOne\SOURCE\Pdm540\PDM540.zip</code> (本機已不存在)；說明檔描述的 SQL、檢查與 NEO 版一致</td></tr></tbody></table></div>
+<hr>
+<h3>2. 分類結論：<strong>B. 不用修改公版 - 有問題</strong></h3>
+<p>序號 (自動取號) + 一個多行備註的單表建檔，CRUD 公版直接可做 (新版已用 <code>0_CRUD_view.vue</code> 轉好，用了公版既有的 <code>MultiLines</code>，沒有改公版)。要確認的是：(1)「不可超過 3 行」VB6 包含自動折行，網頁版只算換行；(2) MEMO 沒有主鍵，同時新增可能撞號；(3) 刪除改成寫 SEND_FLAG 等欄位 (與 VB6 不同)；(4) 列印 P 不轉。</p>
+<hr>
+<h3>3. 建議公版與檔案結構</h3>
+<div class="tw"><table><thead><tr><th>功能</th><th>建議</th><th>檔案 (現況，新版已存在)</th></tr></thead><tbody><tr><td>主畫面 (A / M / D / I / 翻頁)</td><td><code>BaseApiCrudController</code> + <code>0_CRUD_view.vue</code></td><td><code>_Vincent/PDM540/PDM540Controller.cs</code>、<code>PDM540_1_MEMO.cs</code>、<code>PDM540_FieldDefinition.cs</code>、<code>PDM540_Util.cs</code>；前台 <code>views/PDM540.vue</code></td></tr><tr><td>查詢 (frmMemo)</td><td><code>BaseApiSearchController</code></td><td><code>PDM540SearchController.cs</code> + <code>PDM540_SearchSql.cs</code></td></tr><tr><td>列印 (frmPrint)</td><td>不轉</td><td>—</td></tr></tbody></table></div>
+<p><strong>Token</strong>：<code>F1 = SEQ</code> (<code>def: "0"</code>)。序號由後端產生，畫面唯讀。</p>
+<hr>
+<h3>4. 功能分析</h3>
+<h4>4.1 畫面欄位 (VB6 → 公版)</h4>
+<div class="tw"><table><thead><tr><th>VB6 元件</th><th>欄位</th><th>公版</th><th>說明</th></tr></thead><tbody><tr><td>txtSeq「序號」</td><td>SEQ</td><td>唯讀，Key</td><td>新增時顯示 <code><strong>*</strong>*</code>、不可輸入；存檔時取 MAX(SEQ) + 1</td></tr><tr><td>txtDesc「備註內容」</td><td>DESCRIPTION</td><td>多行 3 行，400 (Big5 位元組)</td><td>必填；第 3 行按 Enter 無效；<code>'</code> <code>"</code> 轉全形 (ChgErrAscii)；KeyinOverflow 擋超長</td></tr><tr><td><strong>不轉</strong></td><td></td><td></td><td>Timer、StatusBar、SYSLOGO.BMP、App.PrevInstance、F1</td></tr></tbody></table></div>
+<h4>4.2 AMDIP 權限 / 按鈕</h4>
+<div class="tw"><table><thead><tr><th>權限</th><th>VB6 按鈕</th><th>網頁版</th></tr></thead><tbody><tr><td>A</td><td>新增 F5</td><td>POST</td></tr><tr><td>M</td><td>修改 F6</td><td>PUT</td></tr><tr><td>D</td><td>刪除 F7 (軟刪除)</td><td>DELETE</td></tr><tr><td>I</td><td>查詢 F8 (frmMemo：輸入序號定位 <code>SEQ &gt;= n</code>)</td><td><code>PDM540SearchController</code></td></tr><tr><td>P</td><td>列印報表 F10 (frmPrint 通用列印)</td><td>不提供 (Q4)</td></tr></tbody></table></div>
+<p>POWNO_D 現況：001 = AMDIPE、010 / 021 / 031 = AMDIP、011 / 032 = I、022 = IP。</p>
+<h4>4.3 CheckData 檢查與訊息</h4>
+<div class="tw"><table><thead><tr><th>檢查</th><th>訊息 (VB6)</th></tr></thead><tbody><tr><td>備註內容空白</td><td>備註內容不可空白</td></tr><tr><td>行數 &gt; 3 (<code>EM_GETLINECOUNT</code>，含 TextBox 寬度造成的自動折行)</td><td>備註內容不可超過3行</td></tr></tbody></table></div>
+<h4>4.4 存檔 SQL</h4>
+<div class="tw"><table><thead><tr><th>動作</th><th>SQL</th><th>重點</th></tr></thead><tbody><tr><td>新增</td><td><code>SELECT MAX(SEQ) FROM MEMO</code> (<strong>含已刪除</strong>) → <code>INSERT MEMO (SEQ = MAX+1, DESCRIPTION, AUSER_NO, ADD_DATE, CHANG_ID 'N', SEND_FLAG 'N', EDIT_DATE, EUSER_NO, SEND_DATE '')</code></td><td>取號在交易外；失敗沒有 Rollback</td></tr><tr><td>修改</td><td><code>UPDATE MEMO SET DESCRIPTION, EUSER_NO, EDIT_DATE, CHANG_ID 'M', SEND_FLAG 'N', SEND_DATE '' WHERE SEQ</code></td><td>WHERE 沒有 CHANG_ID</td></tr><tr><td>刪除</td><td><code>UPDATE MEMO SET CHANG_ID = 'D' WHERE SEQ</code></td><td><strong>只改 CHANG_ID</strong>，不寫 EUSER_NO / EDIT_DATE / SEND_FLAG</td></tr></tbody></table></div>
+<h4>4.5 查詢視窗 (frmMemo)</h4>
+<p><code>SELECT SEQ, DESCRIPTION FROM MEMO WHERE CHANG_ID &lt;&gt; 'D' ORDER BY SEQ</code>，輸入序號 <code>Find "SEQ &gt;= n"</code> 定位，雙擊帶回序號。</p>
+<hr>
+<h3>5. 資料表檢查 (本機 DB)</h3>
+<div class="tw"><table><thead><tr><th>資料表</th><th>PK (VB6 用法)</th><th>本機 DB PK / 索引</th><th>CHANG_ID</th><th>檢查結果</th></tr></thead><tbody><tr><td>MEMO 備註</td><td>SEQ</td><td><strong>沒建任何索引</strong></td><td>有 (nvarchar(1))</td><td>欄位全部存在：SEQ int、DESCRIPTION <strong>ntext</strong> NOT NULL、ADD_DATE / EDIT_DATE / SEND_DATE nvarchar(12)、SEND_FLAG nvarchar(1)；本機 5 筆 (M 4 / N 1)，內容 13 ~ 23 字</td></tr></tbody></table></div>
+<p>JOIN：無。CHANG_ID：讀取 (主畫面、查詢、列印) 都有 <code>CHANG_ID &lt;&gt; 'D'</code>。 其他程式：SHP090 frmMemo <code>SELECT SEQ, DESCRIPTION FROM MEMO WHERE CHANG_ID &lt;&gt; 'D'</code> (報表選備註)。本機沒有 SP 引用 MEMO。 ntext 限制：不能用 RTRIM、<code>=</code> 比對、ORDER BY (新版已避開)。</p>
+<hr>
+<h3>6. 問題項目</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>現況</th><th>影響</th><th>建議 / 要問使用者</th></tr></thead><tbody><tr><td>Q1</td><td>VB6「不可超過 3 行」用 TextBox 行數，<strong>包含寬度自動折行</strong></td><td>網頁版只算 Enter 換行；一行很長不會被擋 (400 位元組上限仍有效)，印到對帳單可能超過 3 行</td><td>問：對帳單每行可印幾個字？要的話後端補「每行字數」檢查</td></tr><tr><td>Q2</td><td>MEMO 沒有 PK / 唯一索引；取號 MAX + 1</td><td>兩人同時新增可能產生相同 SEQ (VB6 相同)；新版「撞號重取 3 次」在沒有唯一鍵時不會觸發</td><td>建議 DB 補 SEQ PK (要使用者決定)</td></tr><tr><td>Q3</td><td>VB6 刪除只寫 <code>CHANG_ID = 'D'</code></td><td>新版依 CHANG_ID 規則多寫 SEND_FLAG 'N'、SEND_DATE ''、EUSER_NO、EDIT_DATE → 傳送程式會把刪除傳出去</td><td>確認傳送端會處理 MEMO 的刪除</td></tr><tr><td>Q4</td><td>列印 (frmPrint) 通用列印</td><td>新版不提供</td><td>請使用者把 POWNO_D 的 P 拿掉 (022 目前是 IP)</td></tr><tr><td>Q5</td><td>新增存檔後公版用畫面序號 refresh，但序號是後端產生</td><td>新版：refresh 且序號空白 → 回傳最後一筆</td><td>同時有人新增時會顯示別人那筆；可接受請確認</td></tr></tbody></table></div>
+<hr>
+<h3>7. 公版需修改項目</h3>
+<p>B 類，<strong>不用改公版</strong> (多行欄位用公版既有的 <code>FieldDefinitionBase.MultiLines</code>)。</p>
+<hr>
+<h3>8. 與 VB6 的差異、不轉的功能</h3>
+<div class="tw"><table><thead><tr><th>項目</th><th>網頁版</th></tr></thead><tbody><tr><td>3 行檢查</td><td>只算換行 (Q1)；存檔時才檢查 (VB6 第 3 行按 Enter 直接無效)</td></tr><tr><td><code>'</code> <code>"</code> 轉全形</td><td>存檔時轉換 (結果相同)</td></tr><tr><td>新增撞號</td><td>重新取號最多 3 次 (VB6 直接失敗)</td></tr><tr><td>刪除</td><td>多寫 SEND_FLAG / SEND_DATE / EUSER_NO / EDIT_DATE (Q3)</td></tr><tr><td>修改 / 刪除 WHERE</td><td>加 <code>CHANG_ID &lt;&gt; 'D'</code></td></tr><tr><td>列印 frmPrint</td><td>不轉 (Q4)</td></tr><tr><td>Timer、StatusBar、F1、SYSLOGO.BMP、App.PrevInstance</td><td>不轉</td></tr></tbody></table></div>
+<hr>
+<h3>9. 已轉換版本對照</h3>
+<h4>9.1 位置與公版</h4>
+<div class="tw"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>後端目錄</td><td><code>D:\MenuCloud\MenuCloud_Source\MenuCloud_github\MenuCloud\_Vincent\PDM540\</code> (與開發資料夾 <code>MenuCloud\MenuCloud\_Vincent\PDM540\</code> 內容相同)</td></tr><tr><td>Controller</td><td><code>PDM540Controller</code> (<code>BaseApiCrudController</code>，GET / POST / PUT / DELETE)、<code>PDM540SearchController</code> (<code>BaseApiSearchController</code>)</td></tr><tr><td>SQL / 定義</td><td><code>PDM540_1_MEMO.cs</code> (SELECT / 狀態 / MAX(SEQ) / INSERT / UPDATE / 軟刪除)、<code>PDM540_FieldDefinition.cs</code> (SEQ 唯讀、DESCRIPTION <code>Chars = 400</code>、<code>MultiLines = 3</code>)、<code>PDM540_SearchSql.cs</code>、<code>PDM540_Util.cs</code> (ChgErrAscii、行數、翻頁條件)</td></tr><tr><td>前台</td><td><code>D:\MenuCloud\VITE\VITE_github\src\views\PDM540.vue</code> (<code>0_CRUD_view.vue</code>，Token SEQ)</td></tr><tr><td>公版</td><td>CRUD</td></tr></tbody></table></div>
+<h4>9.2 比 VB6 少的</h4>
+<ul><li>列印 frmPrint (Q4)。</li><li>3 行檢查不含自動折行 (Q1)。</li></ul>
+<h4>9.3 比 VB6 多 / 不一樣的</h4>
+<ul><li>登入者用 JWT (<code>ClaimTypes.NameIdentifier</code> / <code>sub</code>)，取不到就擋。</li><li>修改 / 刪除多檢查「序號不存在或已刪除」；修改不可改序號。</li><li>新增撞號重取 3 次；刪除依 CHANG_ID 規則寫 SEND_FLAG 等欄位 (Q3)。</li><li>新增後 refresh 序號空白時回傳最後一筆 (Q5)。</li></ul>
+<h4>9.4 看得出的錯誤或風險</h4>
+<div class="tw"><table><thead><tr><th>#</th><th>事實</th><th>風險</th></tr></thead><tbody><tr><td>R1</td><td>撞號重試只 <code>catch (Exception)</code> 與 <code>VerifySuccess</code> 失敗時重來；MEMO 沒有唯一鍵，重複 SEQ 的 INSERT 會成功</td><td>同時新增仍可能重複序號 (與 VB6 相同，Q2)</td></tr><tr><td>R2</td><td>新增後「refresh + 序號空白 → 最後一筆」</td><td>併發新增時畫面可能顯示別人的那筆 (Q5)</td></tr><tr><td>R3</td><td>修改 / 刪除沒有判斷 <code>affectedRows</code></td><td>DataCheck 與 UPDATE 之間被別人刪除時回成功 (機率低)</td></tr><tr><td>R4</td><td>實際接資料庫 / 前台測試狀況</td><td>未確認 (開發者說明檔也寫「尚未接資料庫與前台實測」)</td></tr></tbody></table></div></details></main></body></html>

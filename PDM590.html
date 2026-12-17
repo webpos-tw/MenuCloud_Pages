@@ -1,0 +1,135 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><!--APEXE_FRAME--><script>if(window.top===window.self){var n=decodeURIComponent(location.pathname.split("/").pop().replace(/\.html$/i,""));location.replace("00_%E7%B8%BD%E8%A1%A8.html#p="+encodeURIComponent(n)+(location.hash?encodeURIComponent(location.hash):""));}</script><!--/APEXE_FRAME--><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDM590 轉換評估</title><style>
+:root{--bg:#ffffff;--ink:#1f2328;--muted:#59636e;--line:#d1d9e0;--head:#f6f8fa;--accent:#0969da;--band:#eef4fb}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#3d444d;--head:#151b23;--accent:#4493f8;--band:#132339}}
+:root[data-theme="dark"]{--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#3d444d;--head:#151b23;--accent:#4493f8;--band:#132339}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Microsoft JhengHei','PingFang TC',sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 80px}
+nav.toc{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+nav.toc a{color:var(--accent);text-decoration:none}
+nav.toc a.cur{font-weight:bold;text-decoration:underline}
+details.full{margin-top:36px;border:1px solid var(--line);border-radius:6px;padding:8px 14px}
+details.full summary{cursor:pointer;font-size:17px;font-weight:bold;color:var(--accent)}
+@media print{details.full{border:none}}
+h1{font-size:26px;margin:8px 0 4px} h2{font-size:21px;margin:28px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+h3{font-size:18px;margin:22px 0 8px} h4,h5,h6{font-size:16px;margin:16px 0 6px}
+section.prog{border-top:4px solid var(--accent);margin-top:48px;padding-top:4px;scroll-margin-top:48px}
+section.prog > h2:first-child{border:none;font-size:24px}
+.tw{overflow-x:auto;max-width:100%;margin:8px 0}
+table{border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top}
+th{background:var(--head)}
+code{font-family:Consolas,monospace;font-size:.9em;background:var(--head);padding:0 3px;border-radius:3px}
+pre{background:var(--head);padding:10px;overflow-x:auto}
+blockquote{margin:10px 0;padding:6px 12px;border-left:4px solid var(--accent);background:var(--band)}
+li.sub{margin-left:20px;list-style:circle}
+a{color:var(--accent)}
+.back{font-size:13px;margin-top:16px}
+figure.scr{margin:18px 0 30px}
+figure.scr figcaption{margin-bottom:6px;font-size:15px}
+.scroll{overflow-x:auto;max-width:100%;padding:2px 6px 8px 0}
+.note{color:var(--muted);font-size:13px}
+.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:14px;border:1px solid var(--line)}
+.badge.cls-b{background:#fff4d6;color:#7a5200;border-color:#e8c870}
+.badge.cls-c{background:#ffe1e1;color:#8a1f1f;border-color:#e8a0a0}
+.hid{display:none!important}
+.c:hover{outline:none!important}
+@media print{nav.toc{display:none} section.prog{break-before:page}}
+
+
+.win{display:inline-block;border:1px solid #0a246a;box-shadow:2px 2px 6px rgba(0,0,0,.3);background:#d4d0c8;vertical-align:top}
+.tb{background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;font:bold 12px 'PMingLiU',serif;padding:3px 6px;height:18px;white-space:nowrap;overflow:hidden}
+.menu{background:#d4d0c8;font:12px 'PMingLiU',serif;padding:2px 6px;border-bottom:1px solid #fff;color:#000}
+.menu span{margin-right:12px}
+.cl{position:relative;overflow:hidden;color:#000;font:12px 'PMingLiU',serif}
+.c{position:absolute;box-sizing:border-box;overflow:hidden;white-space:nowrap;line-height:1.2}
+.c:hover{outline:2px solid #ff6a00;z-index:50}
+.t-Frame{border:2px groove #fff;padding-top:6px;overflow:visible}
+.t-Frame.nob{border:none}
+.fcap{position:absolute;top:-9px;left:6px;background:inherit;padding:0 2px}
+.t-CommandButton,.t-SSCommand{border:2px outset #fff;background:#d4d0c8;display:flex;align-items:center;justify-content:center;white-space:normal;text-align:center}
+.t-TextBox,.t-TextPlusBox,.t-MaskEdBox,.t-ComboBox,.t-ListBox,.t-RichTextBox,.t-DataCombo{border:2px inset #fff;background:#fff;padding:1px 3px}
+.t-ComboBox{padding-right:18px}.dd{position:absolute;right:0;top:0;bottom:0;width:16px;background:#d4d0c8;border-left:1px solid #888;font-size:9px;display:flex;align-items:center;justify-content:center}
+.t-Label{background:transparent;white-space:normal}.t-Label.bd{border:1px solid #808080}
+.box,.rad{display:inline-block;width:11px;height:11px;border:1px solid #444;background:#fff;margin-right:3px;font-size:9px;line-height:11px;text-align:center;vertical-align:middle}
+.rad{border-radius:50%}
+.t-TDBGrid,.t-MSFlexGrid,.t-MSHFlexGrid,.t-DataGrid{border:2px inset #fff;background:#fff}
+.gt{border-collapse:collapse}.gt th{background:#d4d0c8;border:1px solid #808080;font-weight:normal;padding:1px 8px}
+.gnote{color:#888;padding:4px}
+.t-ProgressBar{border:1px inset #fff;background:#fff}.pb{width:35%;height:100%;background:#0a246a}
+.t-StatusBar{border-top:1px solid #808080;display:flex}.pn{border:1px inset #fff;margin:1px;padding:1px 3px;overflow:hidden}
+.t-PictureBox{border:2px inset #fff}
+.ln{position:absolute;background:#808080}
+.hid{opacity:.45;outline:1px dashed #d00;outline-offset:-1px}
+.hid-off .hid{display:none}
+.dis{color:#808080!important}
+.t-MonthView,.t-ListView,.t-TreeView{border:2px inset #fff;background:#fff}
+.t-Shape{border:1px solid #000;background:transparent}
+.unk{color:#a00;font-size:10px}
+.img{color:#888;font-size:10px}</style></head><body>
+<main><h1>PDM590 禁止字元資料維護</h1><p><span class="badge cls-b">B. 不用修改公版 - 有問題</span></p><p class="note">畫面由 VB6 .frm 設計時屬性還原 (已隱藏設計時 Visible=False 的元件)，不是實際執行截圖；Grid 欄位若在執行時設定則顯示空白表格。Ctrl + 滾輪可放大縮小。</p><h2>程式用途</h2>
+<p><b>維護「禁止字元」清單，供會員資料維護檢查會員姓名不可含這些字元。</b>只讀寫 WORD (禁止字元檔)，不分店別。</p>
+<ul>
+<li>每筆只有「禁止編號」與「禁止字元」(最長 30)；編號在存檔時自動取「最大編號 + 1」補 0 到 4 碼 (含已刪除，不重用舊編號)。</li>
+<li>禁止字元不可空白；刪除為軟刪除 (CHANG_ID = 'D')。</li>
+<li>VB6 會員資料維護 VPM0105 / VPM0107 存檔時逐筆比對，姓名含禁止字元會擋「會員姓名不可輸入禁止字元」。</li>
+<li>列印 (通用欄位選擇列印) 網頁版不提供。</li>
+<li>已由 _Vincent\PDM590 (CRUD 公版) 與 views\PDM590.vue 轉換完成。</li>
+</ul><h2>VB6 畫面</h2><figure class="scr"><figcaption><b>frmPDM590</b>　禁止字元資料維護（PDM590）</figcaption><div class="scroll"><div class="win"><div class="tb" style="width:782px">禁止字元資料維護（PDM590）</div><div class="cl" style="width:794px;height:575px;background:#d4d0c8"><div class="c t-PictureBox" style="left:0px;top:0px;width:800px;height:600px;background:#ffc080"><div class="c t-PictureBox dis" style="left:116px;top:213px;width:516px;height:99px"><div class="c t-Label" style="left:245px;top:114px;width:161px;height:21px;color:#000000;font-family:'標楷體','PMingLiU',serif;font-size:19.0px;text-align:left"></div><div class="c t-Label" style="left:16px;top:16px;width:156px;height:23px;background:#e0e0e0;color:#0000ff;font-family:'標楷體','PMingLiU',serif;font-size:19.0px;text-align:center">禁止編號</div><div class="c t-Label" style="left:16px;top:56px;width:156px;height:23px;background:#e0e0e0;font-family:'標楷體','PMingLiU',serif;font-size:19.0px;text-align:center">禁止字元</div><div class="c t-PictureBox dis" style="left:14px;top:237px;width:267px;height:36px"></div><div class="c t-TextPlusBox" style="left:179px;top:15px;width:55px;height:27px;font-family:'細明體','PMingLiU',serif;font-size:19.0px;text-align:left">1234</div><div class="c t-TextPlusBox" style="left:179px;top:54px;width:313px;height:27px;font-family:'細明體','PMingLiU',serif;font-size:19.0px;text-align:left">123456789012345678901234567890</div></div><div class="c t-CommandButton dis" style="left:80px;top:502px;width:89px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>新增 F5</span></div><div class="c t-CommandButton dis" style="left:168px;top:502px;width:89px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>修改 F6</span></div><div class="c t-CommandButton dis" style="left:256px;top:502px;width:89px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>刪除 F7</span></div><div class="c t-CommandButton dis" style="left:344px;top:502px;width:89px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>查詢 F8</span></div><div class="c t-CommandButton dis" style="left:433px;top:502px;width:89px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>確認 F9</span></div><div class="c t-CommandButton dis" style="left:520px;top:502px;width:89px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>取消Esc</span></div><div class="c t-CommandButton dis" style="left:608px;top:502px;width:89px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>列印F10</span></div><div class="c t-CommandButton" style="left:256px;top:524px;width:89px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>首筆Hom</span></div><div class="c t-CommandButton" style="left:344px;top:524px;width:89px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>末筆End</span></div><div class="c t-CommandButton" style="left:432px;top:524px;width:89px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>上筆 PU</span></div><div class="c t-CommandButton" style="left:520px;top:524px;width:89px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>下筆 PD</span></div><div class="c t-Frame nob" style="left:0px;top:0px;width:800px;height:34px"><div class="c t-Label" style="left:130px;top:0px;width:224px;height:27px;color:#000000;font-family:'標楷體','PMingLiU',serif;font-size:27.0px;text-align:left">禁止字元資料維護</div><div class="c t-Label bd" style="left:689px;top:5px;width:104px;height:23px;font-family:'細明體','PMingLiU',serif;font-size:19.0px;text-align:left">AABBCCDDEE</div><div class="c t-Label hid" style="left:636px;top:7px;width:45px;height:23px;color:#ff0000;font-family:'細明體','PMingLiU',serif;font-size:19.0px;text-align:center">1234</div><div class="c t-Image" style="left:8px;top:-1px;width:113px;height:34px"><span class="img">圖</span></div></div><div class="c t-CommandButton" style="left:608px;top:524px;width:89px;height:23px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>離開F12</span></div></div><div class="c t-StatusBar" style="left:0px;top:550px;width:794px;height:25px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span class="pn" style="width:82px">訊息</span><span class="pn" style="width:706px"></span><span class="pn" style="width:76px">Ins</span><span class="pn" style="width:76px">Num</span><span class="pn" style="width:76px">Caps</span><span class="pn" style="width:204px"></span><span class="pn" style="width:0px"></span></div></div></div></div></figure>
+<figure class="scr"><figcaption><b>frmPrint</b>　列印</figcaption><div class="scroll"><div class="win"><div class="tb" style="width:782px">列印</div><div class="cl" style="width:794px;height:575px;background:#d4d0c8"><div class="c t-PictureBox" style="left:-1px;top:-3px;width:795px;height:576px"><div class="c t-Label" style="left:13px;top:4px;width:194px;height:22px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px;text-align:left">請選取欲列印之條件</div><div class="c t-Label" style="left:15px;top:433px;width:146px;height:24px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px;text-align:left">請輸入報表抬頭</div><div class="c t-Label" style="left:569px;top:458px;width:21px;height:75px;font-family:'細明體','PMingLiU',serif;font-size:16.0px;font-weight:bold;text-align:left">列印順序</div><div class="c t-TDBGrid" style="left:7px;top:25px;width:784px;height:400px"><table class="gt"><tr><th>欄位名稱</th><th>印</th></tr></table></div><div class="c t-TDBGrid hid" style="left:53px;top:230px;width:324px;height:138px"><table class="gt"><tr><th>欄位名稱</th><th>印</th></tr></table></div><div class="c t-TextBox hid" style="left:8px;top:538px;width:502px;height:34px;font-family:'新細明體','PMingLiU',serif;font-size:16.0px;text-align:left"></div><div class="c t-CommandButton" style="left:610px;top:539px;width:90px;height:29px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>列印F10</span></div><div class="c t-TextBox" style="left:9px;top:457px;width:542px;height:75px;font-family:'細明體','PMingLiU',serif;font-size:12.0px;text-align:left">frmPrint.frx</div><div class="c t-TextBox" style="left:170px;top:428px;width:619px;height:26px;font-family:'細明體','PMingLiU',serif;font-size:19.0px;text-align:left"></div><div class="c t-CommandButton" style="left:517px;top:539px;width:90px;height:29px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>清除 F7</span></div><div class="c t-CommandButton" style="left:703px;top:539px;width:90px;height:29px;font-family:'標楷體','PMingLiU',serif;font-size:19.0px"><span>離開F12</span></div><div class="c t-PictureBox hid" style="left:266px;top:197px;width:283px;height:66px;background:#400040"><div class="c t-Label" style="left:28px;top:20px;width:229px;height:23px;color:#ffff00;font-family:'細明體','PMingLiU',serif;font-size:16.0px;font-weight:bold;text-align:left">資料讀取中,請稍等...</div></div><div class="c t-ListBox dis" style="left:713px;top:456px;width:76px;height:76px"></div><div class="c t-ListBox dis" style="left:589px;top:456px;width:125px;height:76px"></div></div></div></div></div></figure>
+<figure class="scr"><figcaption><b>frmword</b>　禁止字元資料查詢</figcaption><div class="scroll"><div class="win"><div class="tb" style="width:631px">禁止字元資料查詢</div><div class="cl" style="width:643px;height:335px;background:#d4d0c8"><div class="c t-PictureBox" style="left:2px;top:1px;width:646px;height:336px"><div class="c t-Label" style="left:187px;top:5px;width:101px;height:22px;background:#e0e0e0;font-family:'標楷體','PMingLiU',serif;font-size:19.0px;text-align:left">請輸入編號</div><div class="c t-TDBGrid" style="left:7px;top:32px;width:630px;height:300px"><table class="gt"><tr><th>禁止編號</th><th>禁止字元</th></tr></table></div><div class="c t-OptionButton" style="left:97px;top:3px;width:88px;height:24px;font-family:'細明體','PMingLiU',serif;font-size:16.0px"><span class="rad"></span>說明查詢</div><div class="c t-OptionButton" style="left:8px;top:0px;width:90px;height:27px;font-family:'細明體','PMingLiU',serif;font-size:16.0px"><span class="rad">●</span>編號查詢</div><div class="c t-TextPlusBox" style="left:292px;top:2px;width:71px;height:27px;font-family:'細明體','PMingLiU',serif;font-size:19.0px;text-align:left">1234</div></div></div></div></div></figure><h2>主要問題</h2><div class="tw"><table><thead><tr><th>#</th><th>現況</th><th>影響</th><th>建議 / 要問使用者</th></tr></thead><tbody><tr><td>Q1</td><td>WORD 本機沒有 PK；取號是「最大 + 1」</td><td>兩人同時新增可能取到同號 (VB6 相同)；新版「撞號重取」要靠唯一鍵才會觸發</td><td>問：是否在 WORD_NO 加 PK / 唯一索引 (資料庫變更要使用者決定)</td></tr><tr><td>Q2</td><td>列印 frmPrint 是通用「選欄位 + 條件」列印</td><td>新版不提供</td><td>請使用者把 POWNO_D 的 P 拿掉 (新版說明檔已列)</td></tr><tr><td>Q3</td><td>禁止字元的唯一用途是 VB6 VPM0105 / VPM0107 檢查會員姓名</td><td>會員程式轉換時若沒帶這段檢查，維護 WORD 沒有實際作用</td><td>提醒：VPM0105 / VPM0107 轉換時要補「會員姓名不可輸入禁止字元」檢查</td></tr><tr><td>Q4</td><td>VB6 不檢查禁止字元重複</td><td>同一字元可建多筆</td><td>照 VB6 不檢查 (新版相同)；確認即可</td></tr><tr><td>Q5</td><td>WORD 是 char(30)，新版讀取用 <code>RTRIM(WORD_NO) AS WORD_NO</code>、<code>MAX(WORD_NO)</code> 欄位運算式</td><td>Gateway 對 SELECT 欄位運算式有限制 (<code>A + B</code> 會被擋)；RTRIM / MAX 是否允許</td><td>未確認，實測時注意</td></tr></tbody></table></div><h2>已轉換版本對照</h2><h4>9.1 位置與公版</h4>
+<div class="tw"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>後端目錄</td><td><code>D:\MenuCloud\MenuCloud_Source\MenuCloud_github\MenuCloud\_Vincent\PDM590\</code> (內含轉換說明 <code>Claude_PDM590_20261124.md</code>)</td></tr><tr><td>Controller</td><td><code>PDM590Controller</code> (<code>BaseApiCrudController</code>，GET / POST / PUT / DELETE)、<code>PDM590SearchController</code> (<code>BaseApiSearchController</code>)</td></tr><tr><td>SQL / 定義</td><td><code>PDM590_1_WORD.cs</code> (SELECT / 狀態 / 取號 MAX / INSERT / UPDATE / 軟刪除)、<code>PDM590_FieldDefinition.cs</code> (<code>pg_search</code>、<code>pg_field</code>)、<code>PDM590_SearchSql.cs</code>、<code>PDM590_Util.cs</code> (翻頁條件、取號工具)</td></tr><tr><td>前台</td><td><code>D:\MenuCloud\VITE\VITE_github\src\views\PDM590.vue</code> (<code>0_CRUD_view.vue</code>，Token <code>WORD_NO</code> 預設 "0")</td></tr><tr><td>公版</td><td>CRUD</td></tr></tbody></table></div>
+<h4>9.2 比 VB6 少的</h4>
+<ul><li>列印 frmPrint (Q2)。</li><li>查詢視窗「編號查詢 / 名稱查詢」切換 (改用公版排序)。</li></ul>
+<h4>9.3 比 VB6 多 / 不一樣的</h4>
+<ul><li>登入者用 JWT <code>sub</code> (<code>ClaimTypes.NameIdentifier</code> / <code>sub</code>)，取不到擋「無法取得登入者代號，請重新登入」。</li><li>修改 / 刪除前檢查編號存在且未刪除；修改時編號不可改。</li><li>修改 / 刪除 WHERE 加 <code>CHANG_ID &lt;&gt; 'D'</code>。</li><li>取號改 <code>MAX(WORD_NO)</code> (Gateway 不能用 TOP)，撞號重取最多 3 次，超過 9999 擋下。</li><li>新增後 refresh 時編號空白 → 回傳最後一筆 (= 剛新增的那一筆)。</li><li>禁止字元長度由 <code>ValidatePgFields</code> 檢查 (30)。</li></ul>
+<h4>9.4 看得出的錯誤或風險</h4>
+<div class="tw"><table><thead><tr><th>#</th><th>事實</th><th>風險</th></tr></thead><tbody><tr><td>R1</td><td>取號沒有交易，WORD 沒有 PK</td><td>同時新增可能重號，重取機制在沒有唯一鍵時不會觸發 (Q1)</td></tr><tr><td>R2</td><td>新增後「refresh 編號空白 → 回最後一筆」</td><td>兩人幾乎同時新增時，畫面可能顯示別人新增的那一筆 (資料本身正確)</td></tr><tr><td>R3</td><td>撞號重取只在 <code>callWebApi</code> 丟例外或 <code>VerifySuccess</code> 失敗時重試</td><td>依 Gateway 錯誤回傳方式，是否真的會重試：未確認</td></tr><tr><td>R4</td><td><code>RTRIM()</code> / <code>MAX()</code> 寫在 SELECT 欄位</td><td>Gateway 是否接受：未確認 (Q5)</td></tr><tr><td>R5</td><td>實際接資料庫 / 前台測試狀況</td><td>未確認 (新版說明檔也標示尚未實測)</td></tr></tbody></table></div><details class="full"><summary>完整分析內容 (說明檔全文，點開展開)</summary><ul><li>日期：2026/12/14</li><li>範圍：只分析、不轉換；沒有新增 / 修改任何 C# 或 .vue</li><li>狀態：已讀 VB6 原始碼、已轉換的新版 (<code>_Vincent/PDM590</code>、<code>views/PDM590.vue</code>、<code>Claude_PDM590_20261124.md</code>)，並用本機資料庫 (<code>sqlcmd</code>) 查了欄位、索引、POWNO_D、APEXE、引用 WORD 的 SP；<strong>沒有</strong>執行任何 SP 或寫入</li></ul>
+<hr>
+<h3>1. 基本資料</h3>
+<div class="tw"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>選單名稱 (APEXE)</td><td>AN0 禁止字元資料維護</td></tr><tr><td>畫面 Caption</td><td>禁止字元資料維護（PDM590）</td></tr><tr><td>VB6 專案 / EXE</td><td>專案 <code>PDM590</code>、<code>PDM590.exe</code>，版本 6.11.4</td></tr><tr><td>原始碼</td><td><code>D:\OFFICE_WORK\KTone\SOURCE\SOURCE(NEO)\Pdm590\</code> (預設 NEO 版)。沒有 fix 版；<code>SOURCE\Pdm590\</code> 與 NEO 版內容完全相同 (diff 無差異)。新版說明檔記載的來源是 <code>D:\WEBPOS\KTOne\SOURCE\Pdm590\PDM590.zip</code>，專案名稱 / 版本相同</td></tr><tr><td>.vbp 列入 form</td><td>frmPDM590 (主畫面)、frmword (查詢視窗)、frmPrint (通用欄位選擇列印)；frmClass3.frm 在目錄內但<strong>不在 .vbp</strong></td></tr><tr><td>.vbp 列入 module</td><td>PDM590.bas (Module1)</td></tr><tr><td>VB6 類型</td><td>建檔 (AMDIP、首筆 / 上筆 / 下筆 / 末筆)，單一主表 WORD，無明細，不分店別</td></tr><tr><td>業務意義</td><td>維護「禁止字元」清單；VB6 會員資料維護 VPM0105 / VPM0107 存檔時逐筆讀 WORD (<code>CHANG_ID &lt;&gt; 'D'</code>)，會員姓名含禁止字元就擋「會員姓名不可輸入禁止字元」</td></tr><tr><td>其他</td><td>讀本機 <code>STORE.MDB</code> 只取連線、FLAG25、DATE_MODE；<strong>沒有</strong>用 FLAG6 / STORE_NO</td></tr></tbody></table></div>
+<hr>
+<h3>2. 分類結論：<strong>B. 不用修改公版 - 有問題</strong></h3>
+<p>畫面只有 2 個欄位 (禁止編號：存檔時自動取號、禁止字元)，CRUD 公版單筆維護直接可做，邏輯單純、沒有交易或多表問題 (新版 <code>_Vincent/PDM590</code> 已照 skill 規則轉好，沒有改公版)。要確認的是：(1) WORD 沒有主鍵，同時新增可能撞號；(2) 列印 P 不轉；(3) 禁止字元唯一的用途是會員姓名檢查 (VPM0105 / VPM0107)，會員程式轉換時要補。問題都很小，屬 B 類中最單純的 (同 PDM540)。</p>
+<hr>
+<h3>3. 建議公版與檔案結構</h3>
+<div class="tw"><table><thead><tr><th>功能</th><th>建議</th><th>檔案 (現況，新版已存在)</th></tr></thead><tbody><tr><td>主畫面 (A / M / D / I / 翻頁)</td><td><code>BaseApiCrudController</code> + <code>0_CRUD_view.vue</code> (參考 PDM540 自動取號)</td><td><code>_Vincent/PDM590/PDM590Controller.cs</code>、<code>PDM590_1_WORD.cs</code>、<code>PDM590_FieldDefinition.cs</code>、<code>PDM590_Util.cs</code>；前台 <code>views/PDM590.vue</code></td></tr><tr><td>查詢 (frmword)</td><td><code>BaseApiSearchController</code></td><td><code>PDM590SearchController.cs</code> + <code>PDM590_SearchSql.cs</code></td></tr><tr><td>列印 (frmPrint)</td><td>不轉 (通用欄位選擇列印)</td><td>—</td></tr></tbody></table></div>
+<p><strong>Token</strong>：WORD 本機沒建 PK；VB6 以 <code>WORD_NO</code> 定位。<code>F1 = WORD_NO</code>，<code>def: "0"</code> (新增時編號由後端產生，"0" / 空白視為沒有編號)。</p>
+<p>路由：<code>PDM</code> 已在 VITE 路由清單內 (PDM590.vue 已存在)。</p>
+<hr>
+<h3>4. 功能分析</h3>
+<h4>4.1 畫面欄位 (VB6 → 公版)</h4>
+<div class="tw"><table><thead><tr><th>VB6 元件</th><th>欄位</th><th>公版</th><th>說明</th></tr></thead><tbody><tr><td>txtword_No「禁止編號」</td><td>WORD_NO</td><td>唯讀，Key</td><td>MaxLength 4；新增時顯示 <code>****</code>，存檔才取號</td></tr><tr><td>txtword「禁止字元」</td><td>WORD</td><td>文字 30</td><td>必填</td></tr><tr><td><strong>不轉</strong></td><td></td><td></td><td>Timer、StatusBar、SYSLOGO.BMP、F1 (HELP.EXE)、App.PrevInstance、標題列 Label1 (Visible=False)</td></tr></tbody></table></div>
+<h4>4.2 AMDIP 權限 / 按鈕</h4>
+<div class="tw"><table><thead><tr><th>權限</th><th>VB6 按鈕</th><th>網頁版</th></tr></thead><tbody><tr><td>A</td><td>新增 F5</td><td>POST</td></tr><tr><td>M</td><td>修改 F6 (編號鎖住)</td><td>PUT</td></tr><tr><td>D</td><td>刪除 F7 (軟刪除)</td><td>DELETE</td></tr><tr><td>I</td><td>查詢 F8 (frmword：編號 / 名稱兩種排序、輸入定位、雙擊帶回)</td><td><code>PDM590SearchController</code></td></tr><tr><td>P</td><td>列印 F10 (frmPrint)</td><td>不提供 (Q2)</td></tr></tbody></table></div>
+<p>POWNO_D 現況：001 = AMDIPE、010 / 011 = AMDIP。</p>
+<h4>4.3 CheckData 檢查與訊息</h4>
+<div class="tw"><table><thead><tr><th>檢查</th><th>訊息 (VB6)</th></tr></thead><tbody><tr><td>禁止字元空白</td><td>「禁止字元不可空白」</td></tr><tr><td>(新增) 編號已存在且未刪除</td><td>「禁止編號不可重覆」— 用畫面上的 <code><strong>**</code> 去找，</strong>永遠不會成立**</td></tr><tr><td>禁止字元重複</td><td>VB6 <strong>沒有</strong>檢查</td></tr></tbody></table></div>
+<h4>4.4 存檔 SQL</h4>
+<div class="tw"><table><thead><tr><th>動作</th><th>SQL</th><th>重點</th></tr></thead><tbody><tr><td>新增</td><td><code>SELECT TOP 1 WORD_NO FROM WORD ORDER BY WORD_NO DESC</code> (含已刪除) → Val + 1、Format "0000" → <code>INSERT WORD (WORD_NO, WORD, AUSER_NO, ADD_DATE, CHANG_ID 'N', SEND_FLAG 'N', EDIT_DATE, EUSER_NO, SEND_DATE '')</code></td><td>有交易；不會重用已刪除編號，所以沒有復活情況</td></tr><tr><td>修改</td><td><code>UPDATE WORD SET WORD_NO = 同值, WORD, EUSER_NO, EDIT_DATE, CHANG_ID 'M', SEND_FLAG 'N', SEND_DATE '' WHERE WORD_NO</code></td><td></td></tr><tr><td>刪除</td><td><code>UPDATE WORD SET WORD_NO, WORD (同值), EUSER_NO, EDIT_DATE, CHANG_ID 'D', SEND_FLAG 'N', SEND_DATE '' WHERE WORD_NO</code></td><td>軟刪除，已符合 CHANG_ID 規則；沒有交易</td></tr></tbody></table></div>
+<h4>4.5 查詢視窗 (frmword)</h4>
+<p><code>SELECT WORD_NO, WORD FROM WORD WHERE CHANG_ID &lt;&gt; 'D' ORDER BY WORD_NO</code> (切換「名稱查詢」改 <code>ORDER BY WORD</code>)，輸入即時定位，Enter / 雙擊帶回。</p>
+<hr>
+<h3>5. 資料表檢查 (本機 DB)</h3>
+<div class="tw"><table><thead><tr><th>資料表</th><th>PK (VB6 用法)</th><th>本機 DB PK / 索引</th><th>CHANG_ID</th><th>檢查結果</th></tr></thead><tbody><tr><td>WORD 禁止字元檔</td><td>WORD_NO</td><td><strong>沒建</strong></td><td>有</td><td>WORD_NO char(4) NOT NULL、WORD char(30) NULL、ADD/EDIT_DATE varchar(12)、AUSER/EUSER_NO varchar(10)、SEND_DATE、SEND_FLAG 都存在；本機 16 筆 (1 筆已刪除)，最大編號 0016</td></tr></tbody></table></div>
+<p>JOIN：沒有。 CHANG_ID：讀取都有 <code>CHANG_ID &lt;&gt; 'D'</code>；刪除為軟刪除。 其他程式：沒有 SP / View 引用 WORD；VB6 <code>VPM0105</code>、<code>VPM0107</code> (會員資料) 讀 WORD 檢查會員姓名；新版 C# 目前只有 <code>__SearchFilter_SAMPLE/VPM0107</code> 範本，<strong>沒有</strong>引用 WORD (見 Q3)。</p>
+<hr>
+<h3>6. 問題項目</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>現況</th><th>影響</th><th>建議 / 要問使用者</th></tr></thead><tbody><tr><td>Q1</td><td>WORD 本機沒有 PK；取號是「最大 + 1」</td><td>兩人同時新增可能取到同號 (VB6 相同)；新版「撞號重取」要靠唯一鍵才會觸發</td><td>問：是否在 WORD_NO 加 PK / 唯一索引 (資料庫變更要使用者決定)</td></tr><tr><td>Q2</td><td>列印 frmPrint 是通用「選欄位 + 條件」列印</td><td>新版不提供</td><td>請使用者把 POWNO_D 的 P 拿掉 (新版說明檔已列)</td></tr><tr><td>Q3</td><td>禁止字元的唯一用途是 VB6 VPM0105 / VPM0107 檢查會員姓名</td><td>會員程式轉換時若沒帶這段檢查，維護 WORD 沒有實際作用</td><td>提醒：VPM0105 / VPM0107 轉換時要補「會員姓名不可輸入禁止字元」檢查</td></tr><tr><td>Q4</td><td>VB6 不檢查禁止字元重複</td><td>同一字元可建多筆</td><td>照 VB6 不檢查 (新版相同)；確認即可</td></tr><tr><td>Q5</td><td>WORD 是 char(30)，新版讀取用 <code>RTRIM(WORD_NO) AS WORD_NO</code>、<code>MAX(WORD_NO)</code> 欄位運算式</td><td>Gateway 對 SELECT 欄位運算式有限制 (<code>A + B</code> 會被擋)；RTRIM / MAX 是否允許</td><td>未確認，實測時注意</td></tr></tbody></table></div>
+<hr>
+<h3>7. 公版需修改項目</h3>
+<p>B 類，<strong>不用改公版</strong>。</p>
+<hr>
+<h3>8. 與 VB6 的差異、不轉的功能</h3>
+<div class="tw"><table><thead><tr><th>項目</th><th>網頁版</th></tr></thead><tbody><tr><td>修改 / 刪除 WHERE</td><td>加 <code>CHANG_ID &lt;&gt; 'D'</code></td></tr><tr><td>刪除時把畫面 WORD_NO / WORD 寫回</td><td>不寫 (值相同)</td></tr><tr><td>新增重複檢查 (<code>****</code>，永遠不成立)</td><td>不轉，撞號時重新取號 (最多 3 次)</td></tr><tr><td>編號超過 9999</td><td>明確擋「禁止編號已用完 (9999)」(VB6 會產生 5 碼、存檔失敗)</td></tr><tr><td>查詢視窗編號 / 名稱兩種排序</td><td>公版查詢視窗可直接排序</td></tr><tr><td>列印 frmPrint</td><td>不轉 (Q2)</td></tr><tr><td>Timer、StatusBar、SYSLOGO.BMP、F1、App.PrevInstance、frmClass3 (不在 .vbp)</td><td>不轉</td></tr></tbody></table></div>
+<hr>
+<h3>9. 已轉換版本對照</h3>
+<h4>9.1 位置與公版</h4>
+<div class="tw"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>後端目錄</td><td><code>D:\MenuCloud\MenuCloud_Source\MenuCloud_github\MenuCloud\_Vincent\PDM590\</code> (內含轉換說明 <code>Claude_PDM590_20261124.md</code>)</td></tr><tr><td>Controller</td><td><code>PDM590Controller</code> (<code>BaseApiCrudController</code>，GET / POST / PUT / DELETE)、<code>PDM590SearchController</code> (<code>BaseApiSearchController</code>)</td></tr><tr><td>SQL / 定義</td><td><code>PDM590_1_WORD.cs</code> (SELECT / 狀態 / 取號 MAX / INSERT / UPDATE / 軟刪除)、<code>PDM590_FieldDefinition.cs</code> (<code>pg_search</code>、<code>pg_field</code>)、<code>PDM590_SearchSql.cs</code>、<code>PDM590_Util.cs</code> (翻頁條件、取號工具)</td></tr><tr><td>前台</td><td><code>D:\MenuCloud\VITE\VITE_github\src\views\PDM590.vue</code> (<code>0_CRUD_view.vue</code>，Token <code>WORD_NO</code> 預設 "0")</td></tr><tr><td>公版</td><td>CRUD</td></tr></tbody></table></div>
+<h4>9.2 比 VB6 少的</h4>
+<ul><li>列印 frmPrint (Q2)。</li><li>查詢視窗「編號查詢 / 名稱查詢」切換 (改用公版排序)。</li></ul>
+<h4>9.3 比 VB6 多 / 不一樣的</h4>
+<ul><li>登入者用 JWT <code>sub</code> (<code>ClaimTypes.NameIdentifier</code> / <code>sub</code>)，取不到擋「無法取得登入者代號，請重新登入」。</li><li>修改 / 刪除前檢查編號存在且未刪除；修改時編號不可改。</li><li>修改 / 刪除 WHERE 加 <code>CHANG_ID &lt;&gt; 'D'</code>。</li><li>取號改 <code>MAX(WORD_NO)</code> (Gateway 不能用 TOP)，撞號重取最多 3 次，超過 9999 擋下。</li><li>新增後 refresh 時編號空白 → 回傳最後一筆 (= 剛新增的那一筆)。</li><li>禁止字元長度由 <code>ValidatePgFields</code> 檢查 (30)。</li></ul>
+<h4>9.4 看得出的錯誤或風險</h4>
+<div class="tw"><table><thead><tr><th>#</th><th>事實</th><th>風險</th></tr></thead><tbody><tr><td>R1</td><td>取號沒有交易，WORD 沒有 PK</td><td>同時新增可能重號，重取機制在沒有唯一鍵時不會觸發 (Q1)</td></tr><tr><td>R2</td><td>新增後「refresh 編號空白 → 回最後一筆」</td><td>兩人幾乎同時新增時，畫面可能顯示別人新增的那一筆 (資料本身正確)</td></tr><tr><td>R3</td><td>撞號重取只在 <code>callWebApi</code> 丟例外或 <code>VerifySuccess</code> 失敗時重試</td><td>依 Gateway 錯誤回傳方式，是否真的會重試：未確認</td></tr><tr><td>R4</td><td><code>RTRIM()</code> / <code>MAX()</code> 寫在 SELECT 欄位</td><td>Gateway 是否接受：未確認 (Q5)</td></tr><tr><td>R5</td><td>實際接資料庫 / 前台測試狀況</td><td>未確認 (新版說明檔也標示尚未實測)</td></tr></tbody></table></div></details></main></body></html>
