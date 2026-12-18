@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KTone 系統測試報告 2026-12-18</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#f8fafc; --ok:#15803d; --okbg:#dcfce7; --warn:#b45309; --warnbg:#fef3c7; --bad:#b91c1c; --badbg:#fee2e2; --info:#1d4ed8; --infobg:#dbeafe; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; }
+  main { max-width:1040px; margin:0 auto; padding:32px 24px 64px; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  .meta { color:var(--muted); font-size:14px; margin-bottom:24px; }
+  h2 { font-size:21px; margin:40px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--line); }
+  h3 { font-size:17px; margin:24px 0 8px; }
+  section.card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px 24px; margin:16px 0; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin:10px 0; background:#fff; }
+  th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:600; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .ok { color:var(--ok); background:var(--okbg); }
+  .warn { color:var(--warn); background:var(--warnbg); }
+  .bad { color:var(--bad); background:var(--badbg); }
+  .info { color:var(--info); background:var(--infobg); }
+  .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:16px 0; }
+  .summary div { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .summary b { display:block; font-size:15px; margin-bottom:4px; }
+  .summary span { color:var(--muted); font-size:13px; }
+  code { font-family:Consolas,monospace; font-size:13px; background:#f1f5f9; padding:1px 5px; border-radius:4px; }
+  ul { margin:6px 0; padding-left:22px; }
+  .note { border-left:4px solid var(--warn); background:var(--warnbg); padding:10px 14px; border-radius:6px; margin:12px 0; font-size:14px; }
+  .note.blue { border-color:var(--info); background:var(--infobg); }
+  nav.toc { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 20px; font-size:14px; }
+  nav.toc a { color:var(--info); text-decoration:none; }
+  @media print { body { background:#fff; } section.card, .summary div { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>KTone 系統測試報告</h1>
+<div class="meta">測試日期：2026-12-18 ～ 12-19　｜　環境：本機 IIS (<code>http://192.168.56.1/vite/</code>)、SQL Express <code>MenuCloud</code>、店別 001　｜　測試資料期間：2012/06 ～ 2012/11、2026/11</div>
+
+<div class="note blue" style="margin-top:0">
+  <b>測試前置作業：先在資料庫建立 Table / SP</b>（詳細清單與執行方式見 <a href="#s9">第 9 節</a>）
+  <ol style="margin:6px 0 0; padding-left:22px">
+    <li>先建 Table：<code>STORE</code> → <code>APLOGIN</code> → <code>BATCH_JOB</code> / <code>BATCH_JOB_LOG</code> → <code>SALE_FIX_LOG</code>，再執行 <code>SAB030_ADD_DEFAULTS.sql</code>（月結相關資料表補預設值）</li>
+    <li>再建 22 支 SP（IVM / SAB020 / SAI / SAM060 / SAP040 / STB 系列）</li>
+    <li>建完新 Table 後重啟 WDBG Gateway</li>
+  </ol>
+  <div style="margin-top:6px">沒做這一步，相關程式存檔或執行時會出錯（例：沒有 SALE_FIX_LOG，SAM060 補登會失敗；沒有補預設值，SAB030 月結會停在第 6 步）。本次測試的本機資料庫已全部建好。</div>
+</div>
+
+<div class="summary">
+  <div><b><span class="tag info">前置</span> 建立 Table / SP</b><span>5 個 Table 腳本、22 支 SP；本機已建，正式環境未執行</span></div>
+  <div><b><span class="tag ok">通過</span> PDM 補主檔</b><span>PDM090 / PDM020 的 500 錯誤已修正、部署並補測</span></div>
+  <div><b><span class="tag ok">通過</span> SAP 銷售報表</b><span>12 支正常，門市 / 總公司切換正常</span></div>
+  <div><b><span class="tag ok">通過</span> 專櫃 SAM → SAB → SHP</b><span>補登、日結、月結、16 支 SHP 數字一致</span></div>
+  <div><b><span class="tag ok">通過</span> IVM / IVP 發票</b><span>建檔、16 支報表，另造資料補測 IVP310 / IVP100</span></div>
+</div>
+
+<nav class="toc">
+  <b>目錄</b>：
+  <a href="#s1">1. PDM 補主檔</a>
+  <a href="#s2">2. SAP 銷售報表</a>
+  <a href="#s3">3. 專櫃管理</a>
+  <a href="#s4">4. IVM / IVP 發票</a>
+  <a href="#s5">5. 程式修正</a>
+  <a href="#s6">6. 發現的問題</a>
+  <a href="#s7">7. 測試資料與備份</a>
+  <a href="#s8">8. 未測項目</a>
+  <a href="#s9">9. 資料庫要增加的 Table / SP</a>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="s1">1. PDM 系列：補齊主檔</h2>
+<section class="card">
+  <p>利用現有的 TD / TR / TP 交易資料，找出交易有用到、主檔卻沒有的資料並補齊：收銀機、專櫃、廠商、部類、商品、人員、付款別。用 SQL 補的資料 <code>AUSER_NO = 'TEST1218'</code>。</p>
+  <table>
+    <tr><th>程式</th><th>畫面測試</th><th>結果</th></tr>
+    <tr><td>PDM210、PDM050、PDM130、PDM010、SHM010</td><td>畫面新增、存檔、必填檢查</td><td><span class="tag ok">正常</span></td></tr>
+    <tr><td>PDM090 收銀機</td><td>畫面新增</td><td><span class="tag bad">原本 500</span> → <span class="tag ok">已修正</span>（見第 5 節）</td></tr>
+    <tr><td>PDM020 部類</td><td>畫面新增</td><td><span class="tag bad">原本 500</span> → <span class="tag ok">已修正</span>（見第 5 節）</td></tr>
+  </table>
+
+  <h3>修正後補測（刪除、新增已刪除的編號）</h3>
+  <table>
+    <tr><th>程式</th><th>畫面刪除</th><th>新增已刪除的編號</th><th>結果</th></tr>
+    <tr><td>PDM090</td><td>CHANG_ID 變 D（軟刪除）</td><td>復活原資料：新名稱、IP 有寫入，REVENUE_FLAG 保留原值 N，資料庫只有 1 筆</td><td><span class="tag ok">正常</span></td></tr>
+    <tr><td>PDM020</td><td>CHANG_ID 變 D（軟刪除）</td><td>刪除舊資料後重新新增：事先把舊資料 TAX_ID 改成 3，新增後回到 1，4 個預設欄位都正確</td><td><span class="tag ok">正常</span></td></tr>
+  </table>
+  <p>補測用的 POS <code>T1218</code>、CLASS1 <code>T1218001</code> 測完已刪除。</p>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="s2">2. SAP 系列：銷售報表與店別切換</h2>
+<section class="card">
+  <ul>
+    <li>12 支 SAP 報表都正常列出，數字和 TD / XX 對過（例：SAP040 現金金額 60,361 / 42,388 與 XX 一致）。</li>
+    <li>SMS010 切成<b>總公司</b>後，報表出現店別複選：不選店會擋下；選 001 + 0150 列出 2 筆。</li>
+    <li>測完已切回<b>門市</b>（FLAG6 = 1）。</li>
+  </ul>
+  <div class="note blue">SAP230、SAP1120、SAP0101 選單上有，但目前只是預設頁（尚未轉換）。</div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="s3">3. 專櫃管理：SAM 補登 → SAB 日結 / 月結 → SHP 報表</h2>
+<section class="card">
+  <h3>SAM060 補登</h3>
+  <p>在畫面新增一筆：收銀機 0001、部類 30200111、稅別 1、含稅 1,000、數量 1、交易日 2012/07/15。存檔後寫入 TD 機台 <code>990001</code> 序號 0001（未稅 952 / 稅 48，MTRN_DATE 20120715）。</p>
+
+  <h3>SAB020 日結（重跑 2012/07/15 ～ 07/31）</h3>
+  <ul>
+    <li>SHDSUM 筆數不變（632 筆），只有專櫃 302001 / 部類 30200111 從 1,619 變成 2,619，剛好多 1,000。</li>
+    <li>SHDSUM_D 多 3 筆：補登的付款別 99（1,000），以及第 1 節補建付款別後才算進來的 305 / 307。</li>
+    <li>一次最多跑 7 天；開始日不可晚於上次日結日，所以分成 07/15～07/21、07/21～07/27、07/27～07/31 三段。</li>
+  </ul>
+
+  <h3>SAB030 月結</h3>
+  <table>
+    <tr><th>月份</th><th>結果</th></tr>
+    <tr><td>201207</td><td>SHYYMM_H 38 筆；302001 營業額 8,825 → 9,825、未稅 8,399 → 9,351；新增專櫃 102010 一筆 0 元（第 1 節補的主檔）</td></tr>
+    <tr><td>201208 ～ 201211</td><td>依規則接著重跑，H 分別為 37 / 34 / 30 / 29 筆，D 都是 47 筆。11 月和重跑前的備份相比只多 102010 那筆 0 元，其餘完全相同。上次月結月份回到 201211。</td></tr>
+  </table>
+  <div class="note blue">重跑舊期間後，上次日結日 / 月結月會退回到重跑的期間，<b>這是規格</b>：數值重算後，之後的期間都要接著重跑。</div>
+
+  <h3>SHP 報表（2012/07）</h3>
+  <table>
+    <tr><th>報表</th><th class="num">筆數</th><th>報表</th><th class="num">筆數</th><th>報表</th><th class="num">筆數</th><th>報表</th><th class="num">筆數</th></tr>
+    <tr><td>SHP020</td><td class="num">609</td><td>SHP030</td><td class="num">38</td><td>SHP040</td><td class="num">51</td><td>SHP0501</td><td class="num">43</td></tr>
+    <tr><td>SHP0502</td><td class="num">51</td><td>SHP060</td><td class="num">43</td><td>SHP070</td><td class="num">609</td><td>SHP110</td><td class="num">41</td></tr>
+    <tr><td>SHP220</td><td class="num">609</td><td>SHP180</td><td class="num">609</td><td>SHP080</td><td class="num">31</td><td>SHP0905</td><td class="num">38</td></tr>
+    <tr><td>SHP100</td><td class="num">38</td><td>SHP140</td><td class="num">102</td><td>SHP300</td><td class="num">13</td><td>SHP190</td><td class="num">34</td></tr>
+  </table>
+  <ul>
+    <li>筆數和日結、月結資料一致（SHP030 / 0905 / 100 都是 38 筆 = 月結 38 筆）。</li>
+    <li>SHP0905 對帳單：302001 營業額 9,825、抽成 1,572。</li>
+    <li>SHP110 年度預設 2026，改成 2012 才有資料（41 筆）。</li>
+    <li>SHP130 目前只是預設頁（尚未轉換）。</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="s4">4. IVM / IVP 系列：建檔 → 報表</h2>
+<section class="card">
+  <h3>IVM010 發票購買建檔</h3>
+  <p>畫面新增：手開（03）、202611、字軌 ZT、2 本、起號 88880000。INVSAL_H 1 筆、INVSAL_D 2 筆，迄號 88880099。</p>
+  <div class="note blue">IVP010 依規格只列紙本收銀機發票（01），所以這筆手開發票不會出現在 IVP010。</div>
+
+  <h3>IVP 報表</h3>
+  <table>
+    <tr><th>報表</th><th>期間</th><th>筆數</th><th>報表</th><th>期間</th><th>筆數</th></tr>
+    <tr><td>IVP010</td><td>202611</td><td class="num">3</td><td>IVP030</td><td>202611</td><td class="num">268</td></tr>
+    <tr><td>IVP020</td><td>202611</td><td class="num">111</td><td>IVP060</td><td>202611</td><td class="num">88</td></tr>
+    <tr><td>IVP160</td><td>202611</td><td class="num">29 / 13 / 0 / 0 / 8</td><td>IVP0305</td><td>202611</td><td class="num">3 / 3</td></tr>
+    <tr><td>IVP040</td><td>202611</td><td class="num">6</td><td>IVP170</td><td>202611</td><td class="num">2</td></tr>
+    <tr><td>IVP120</td><td>202611</td><td class="num">30</td><td>IVP100</td><td>202611</td><td class="num">37 / 14</td></tr>
+    <tr><td>IVP200</td><td>202611</td><td class="num">2,150</td><td>IVP070</td><td>202611</td><td class="num">363 / 43 / 15</td></tr>
+    <tr><td>IVP080</td><td>202611</td><td class="num">200 / 4 / 1 / 1</td><td>IVP090</td><td>201205</td><td class="num">3</td></tr>
+    <tr><td>IVP310 銷折單</td><td>2012/08</td><td class="num">2（與 RSAL_H 一致）</td><td>IVP050</td><td colspan="2">維護畫面，沒有產表按鈕</td></tr>
+  </table>
+
+  <h3>本機沒資料的部分：造測試資料補測</h3>
+  <table>
+    <tr><th>項目</th><th>測試資料</th><th>結果</th></tr>
+    <tr>
+      <td>IVP310 收銀機段</td>
+      <td>TD 3 筆（三聯式 06）：一般交易 07/15 機台 T310 含稅 525；SC 補登交易（交易日 07/16、原機台 T310、原序號 0005）含稅 415；已刪除 1 筆</td>
+      <td><span class="tag ok">正確</span> 明細 / 合計都是 2 筆；SC 補登改用原交易日、原機台、原序號顯示；已刪除的有排除</td>
+    </tr>
+    <tr>
+      <td>IVP100 會計（電算）欄</td>
+      <td>SGLCHK 3 筆：06/20 1,050 / 50、07/05 2,100 / 100、07/20 3,150 / 150</td>
+      <td><span class="tag ok">正確</span> 2012/06 顯示 1,050 / 50；2012/07 顯示 5,250 / 250</td>
+    </tr>
+  </table>
+  <div class="note">IVP100 彙總表的「合計」列會把稅額列也加進去（例：06 月 1,050 + 50 = 1,100）。可能是照 VB6 的寫法，交付前建議請會計確認。</div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="s5">5. 程式修正</h2>
+<section class="card">
+  <table>
+    <tr><th>程式</th><th>問題</th><th>修正</th></tr>
+    <tr>
+      <td>PDM090<br><code>_LDN/PDM090/PDM090_1_POS.cs</code></td>
+      <td>POS.REVENUE_FLAG 必填且沒有資料庫預設值，新增時程式沒寫 → 500</td>
+      <td>新增時寫空白；新增已刪除的機號（復活）時保留原值</td>
+    </tr>
+    <tr>
+      <td>PDM020<br><code>_Vincent/PDM020/PDM020_1_CLASS1.cs</code></td>
+      <td>CLASS1 的 TAX_ID、SLPC_ID、CLASS1_ID、CUT_ID 必填，新增時程式沒寫 → 500</td>
+      <td>新增時寫 TAX_ID=1、SLPC_ID=1、CLASS1_ID=1、CUT_ID=Y（依 VB6 frmSAP120_CREATE）</td>
+    </tr>
+  </table>
+  <ul>
+    <li>本機 IIS 已部署（DLL 2026-12-18 16:21，原 DLL 備份在 <code>D:\MenuCloud\_backup\MenuCloud_dll_20261218_PDM</code>）。</li>
+    <li>已推上 GitHub：MenuCloud-API <code>350c22f</code>（PDM 修正）、<code>f914de7</code>（SQL_SP 建立腳本）；MenuCloud-Web <code>e3a1d92</code>（主題與排版）。</li>
+    <li>正式機尚未更新。</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="s6">6. 測試中發現的問題（尚未處理）</h2>
+<section class="card">
+  <table>
+    <tr><th>程式 / 範圍</th><th>現象</th><th>影響</th></tr>
+    <tr><td>SAB020</td><td>開始日改成較早的日期後，結束日期欄位的最小值沒更新，會比最大值還大</td><td><span class="tag warn">小</span> 日期挑選器怪異</td></tr>
+    <tr><td>🔍 查詢視窗</td><td>搜尋欄位下拉預設空白，要先選欄位才查得到</td><td><span class="tag warn">小</span> 操作不便</td></tr>
+    <tr><td>名稱欄位</td><td>依位元組長度截斷輸入，中文可輸入的字數比畫面看起來少</td><td><span class="tag warn">小</span> 使用者可能不知道被截斷</td></tr>
+    <tr><td>PDM090 / PDM020（已修）</td><td>500 時畫面只顯示「伺服器內部錯誤」，看不出是哪個欄位</td><td><span class="tag info">建議</span> 錯誤訊息可再明確</td></tr>
+    <tr><td>報表筆數上限</td><td>尚未實作（規劃：5 萬筆提醒、10 萬筆擋下）</td><td><span class="tag info">待辦</span></td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="s7">7. 測試資料與備份（保留中，未經同意不刪）</h2>
+<section class="card">
+  <table>
+    <tr><th>類型</th><th>內容</th><th>還原方式</th></tr>
+    <tr><td>補主檔</td><td>收銀機、專櫃、廠商、部類、商品、人員、付款別，<code>AUSER_NO = 'TEST1218'</code></td><td rowspan="3"><code>D:\OFFICE_WORK\KTone\測試_20261218\TEST1218_補主檔.sql</code> 檔尾</td></tr>
+    <tr><td>SAM060 補登</td><td>TD / TR / TP 店 001、機台 990001、2012/07/15</td></tr>
+    <tr><td>IVM010</td><td>INVSAL_H / INVSAL_D 店 001、202611、字軌 ZT</td></tr>
+    <tr><td>IVP310 / IVP100 測試資料</td><td>TD <code>AUSER_NO = 'TEST1218B'</code>、SGLCHK <code>EUSER_NO = 'T1218B'</code></td><td><code>TEST1218B_IVP310_IVP100_測試資料.sql</code> 檔尾</td></tr>
+    <tr><td>備份表</td><td>APDAY、SHDSUM / SHDSUM_D（201207）、SHYYMM_*（201207）：<code>*_BAK_TEST1218</code><br>SHYYMM_*（201208～201211）：<code>*_BAK_0811</code></td><td>—</td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="s8">8. 未測項目</h2>
+<section class="card">
+  <ul>
+    <li><b>STB010 完整重跑</b>：本機沒有發票捲號資料，VAT_D 是合成資料，需要另一個有完整資料的環境。</li>
+    <li><b>尚未轉換的程式</b>：SAP230、SAP1120、SAP0101、SHP130（選單上只有預設頁）。</li>
+    <li><b>2012/08 以後的日結</b>：本機只日結到 2012/07/31，201208～201211 月結時營業額都是 0（只有扣款與對帳單主檔）。</li>
+    <li><b>前台主題 / 排版修改</b>（MenuCloud-Web <code>e3a1d92</code>）：已推上 GitHub，尚未在本機 IIS 逐頁測試。</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="s9">9. 資料庫要增加的 Table / SP（測試前置作業 / 正式環境部署清單）</h2>
+<section class="card">
+  <p><b>檔案位置</b>：<code>MenuCloud\SQL_SP\_LDN\&lt;程式代號&gt;\</code>（開發資料夾 <code>D:\MenuCloud\MenuCloud_Source\MenuCloud\MenuCloud\SQL_SP\_LDN</code>；GitHub MenuCloud-API 同路徑，commit <code>f914de7</code>）</p>
+  <p><b>本機狀態</b>：下列 27 個物件本機 <code>MenuCloud</code> 資料庫都已建立（2026-12-19 查 sys.objects 確認）。<b>正式環境都還要執行。</b></p>
+
+  <h3>怎麼執行</h3>
+  <ul>
+    <li>用 sqlcmd 並指定 UTF-8（腳本註解有中文，沒加 <code>-f 65001</code> 會變亂碼）：<br>
+      <code>sqlcmd -S &lt;伺服器&gt; -d &lt;資料庫&gt; -E -f 65001 -i &lt;檔名&gt;.sql</code>（SQL 帳號改用 <code>-U &lt;帳號&gt; -P &lt;密碼&gt;</code>）</li>
+    <li>腳本都不含 <code>USE</code>，請在目標資料庫執行；正式環境是 SQL Server 2014，不支援 <code>CREATE OR ALTER</code>。</li>
+    <li>也可以在 SSMS 開檔執行（檔案是 UTF-8）。</li>
+    <li><b>執行前先備份資料庫</b>；Table 腳本只新增、不改現有資料表（SAB030_ADD_DEFAULTS 例外，只加預設值）。</li>
+  </ul>
+
+  <h3>重複執行的方式（依腳本寫法分三種）</h3>
+  <table>
+    <tr><th>寫法</th><th>第一次執行</th><th>已存在時再執行（更新版本）</th><th>腳本</th></tr>
+    <tr><td><span class="tag ok">A</span> <code>IF OBJECT_ID IS NULL</code> 建 Table</td><td>建立</td><td>自動略過，可重複執行</td><td>SALE_FIX_LOG、BATCH_JOB、APLOGIN、STORE、SAB030_ADD_DEFAULTS</td></tr>
+    <tr><td><span class="tag ok">B</span> 先建空殼再 <code>ALTER PROCEDURE</code></td><td>建立</td><td>直接覆蓋成新版，可重複執行</td><td>IVM110、IVM410、SAB020 兩支、SAP040、STB010、STB020；STB0103 是先 DROP 再 CREATE，也可重複執行</td></tr>
+    <tr><td><span class="tag warn">C</span> 只有 <code>CREATE PROCEDURE</code></td><td>建立</td><td><b>會失敗「物件已存在」</b>：先把檔內 <code>CREATE PROCEDURE</code> 改成 <code>ALTER PROCEDURE</code> 再執行</td><td>IVM010、IVM0101、IVM0102、IVM0201、IVM0205、IVM040、IVM0405、IVM050、IVM120、SAI020、SAI0207、SAI0208、SAI0210、SAM060</td></tr>
+  </table>
+
+  <h3>建議執行順序</h3>
+  <ol>
+    <li>Table 類：<code>SMS010_CREATE_STORE.sql</code> → <code>SMP010_CREATE_APLOGIN.sql</code> → <code>SAB020_CREATE_BATCH_JOB.sql</code> → <code>Common\SALE_FIX_LOG_CREATE.sql</code> → <code>SAB030_ADD_DEFAULTS.sql</code></li>
+    <li>SP 類：其餘各檔，順序不限（SAI0207 / SAI0208 / SAI020 / SAI0210 / SAM060 會寫 SALE_FIX_LOG，所以要在它之後）</li>
+    <li>建立 APLOGIN 等新 Table 後要<b>重啟 WDBG Gateway</b>（Gateway 的資料表名稱清單有快取）</li>
+  </ol>
+
+  <h3>新增的 Table</h3>
+  <table>
+    <tr><th>Table</th><th>檔案（SQL_SP\_LDN\…）</th><th>用途</th><th>使用的程式</th></tr>
+    <tr><td><code>STORE</code></td><td>SMS010\SMS010_CREATE_STORE.sql</td><td>系統參數設定檔（取代 VB6 STORE.MDB）。檔尾會建一筆預設資料，<b>STORE_NO 要改成實際店別</b></td><td>SMS010，以及讀店別參數的所有程式</td></tr>
+    <tr><td><code>APLOGIN</code></td><td>SMP010\SMP010_CREATE_APLOGIN.sql</td><td>程式操作記錄（取代 VB6 DATA\LOGIN\yyyyMM.MDB）；開啟程式時自動寫一筆</td><td>SMP010 報表；寫入：所有程式（Helper/ProgramLogHelper.cs）</td></tr>
+    <tr><td><code>BATCH_JOB</code><br><code>BATCH_JOB_LOG</code></td><td>SAB020\SAB020_CREATE_BATCH_JOB.sql</td><td>BATCH 公版背景工作紀錄（每次執行一筆、每天一筆明細，保留 90 天）</td><td>SAB020、SAB030、STB010、STB020、IVM0101、IVM0102、IVM0103</td></tr>
+    <tr><td><code>SALE_FIX_LOG</code></td><td>Common\SALE_FIX_LOG_CREATE.sql</td><td>銷售 / 發票修正紀錄（取代 VB6 寫的文字檔）</td><td>SAI020、SAI0207、SAI0208、SAI0210、SAM060</td></tr>
+    <tr><td>（既有表補預設值）</td><td>SAB030\SAB030_ADD_DEFAULTS.sql</td><td>SHDSUM、SHDSUM_D、SHYYMM_C/D/H/PAY/S/S2/T/W、SAP040_UP/DN、SAP040_REPORT_UP/DN 不允許 NULL 的欄位補預設值（數字 0、文字空白）。沒執行時 SAB030 月結會停在第 6 步</td><td>SAB020、SAB030、SAP040、SMS050</td></tr>
+  </table>
+
+  <h3>新增 / 修改的 SP</h3>
+  <p style="font-size:14px;margin:4px 0 8px">「寫法」欄說明（第一次建立時 B、C 都可以直接執行，差別在<b>資料庫已經有這支 SP 時再執行</b>，例如之後改版要更新）：</p>
+  <ul style="font-size:14px;margin:0 0 8px">
+    <li><b>B</b>：腳本先判斷 SP 不存在就建空殼，再用 <code>ALTER PROCEDURE</code> 寫入內容 → 已存在時直接覆蓋成新版，可以重複執行。<br>
+        特別：<code>sp_STB0103_CHECK</code> 是先 <code>DROP</code> 再 <code>CREATE</code>，效果一樣可以重複執行。</li>
+    <li><b>C</b>：腳本只有 <code>CREATE PROCEDURE</code> → 已存在時會出現「物件已存在」錯誤，要先把檔案裡的 <code>CREATE PROCEDURE</code> 改成 <code>ALTER PROCEDURE</code> 再執行。</li>
+  </ul>
+  <table>
+    <tr><th>SP</th><th>檔案（SQL_SP\_LDN\…）</th><th>寫法</th><th>用途</th><th>對應程式</th></tr>
+    <tr><td><code>sp_IVM010_INVSAL_SAVE</code></td><td>IVM010\IVM010_CREATE_sp_IVM010_INVSAL_SAVE.sql</td><td>C</td><td>發票購買資料 新增 / 增加數量 / 刪除</td><td>IVM010</td></tr>
+    <tr><td><code>sp_IVM0101_EINVOICE_AUTO_NUM</code></td><td>IVM0101\IVM0101_CREATE_sp_IVM0101_EINVOICE_AUTO_NUM.sql</td><td>C</td><td>電子發票配號（舊 SP sp_IVM010_EINVOICE_AUTO_NUM_UPDATE 不動，規則要同步維護）</td><td>IVM0101</td></tr>
+    <tr><td><code>sp_IVM0102_TRANSFER</code></td><td>IVM0102\IVM0102_CREATE_sp_IVM0102_TRANSFER.sql</td><td>C</td><td>調撥電子發票</td><td>IVM0102</td></tr>
+    <tr><td><code>sp_IVM0201_CLEAR_ISSUE</code></td><td>IVM0201\IVM0201_CREATE_sp_IVM0201_CLEAR_ISSUE.sql</td><td>C</td><td>清除發票領用記錄</td><td>IVM0201、IVM020</td></tr>
+    <tr><td><code>sp_IVM0205_SAVE</code></td><td>IVM0205\IVM0205_CREATE_sp_IVM0205_SAVE.sql</td><td>C</td><td>發票領用 / 繳回</td><td>IVM0205</td></tr>
+    <tr><td><code>sp_IVM040_SAVE</code></td><td>IVM040\IVM040_CREATE_sp_IVM040_SAVE.sql</td><td>C</td><td>手開發票（整本）新增 / 修改明細 / 刪除</td><td>IVM040</td></tr>
+    <tr><td><code>sp_IVM0405_SAVE</code></td><td>IVM0405\IVM0405_CREATE_sp_IVM0405_SAVE.sql</td><td>C</td><td>手開發票補開 新增 / 修改 / 刪除（寫 TD / TR / TP / TL / VAT_H）</td><td>IVM0405、IVM0405_1</td></tr>
+    <tr><td><code>sp_IVM050_SAVE</code></td><td>IVM050\IVM050_CREATE_sp_IVM050_SAVE.sql</td><td>C</td><td>發票編箱</td><td>IVM050</td></tr>
+    <tr><td><code>sp_IVM110_ADJUST</code></td><td>IVM110\IVM110_CREATE_sp_IVM110_ADJUST.sql</td><td>B</td><td>二收彙開調整機台：產生 / 修改 / 刪除調整帳</td><td>IVM110</td></tr>
+    <tr><td><code>sp_IVM120_SAVE</code></td><td>IVM120\IVM120_CREATE_sp_IVM120_SAVE.sql</td><td>C</td><td>二收彙開金額調整 新增 / 刪除</td><td>IVM120</td></tr>
+    <tr><td><code>sp_IVM410_SAVE</code></td><td>IVM410\IVM410_CREATE_sp_IVM410_SAVE.sql</td><td>B</td><td>二收發票應免稅調整 新增 / 修改 / 刪除</td><td>IVM410</td></tr>
+    <tr><td><code>sp_SAB020_SHDSUM</code></td><td>SAB020\SAB020_CREATE_sp_SAB020_SHDSUM.sql</td><td>B</td><td>專櫃日結：SHDSUM 合計（修改既有 SP，原版在 KTone 表結構上無法執行）</td><td>SAB020</td></tr>
+    <tr><td><code>sp_SAB020_SHDSUM_D</code></td><td>SAB020\SAB020_CREATE_sp_SAB020_SHDSUM_D.sql</td><td>B</td><td>專櫃日結：付款別 SHDSUM_D（修改既有 SP）</td><td>SAB020</td></tr>
+    <tr><td><code>sp_SAI020_SAVE</code></td><td>SAI020\SAI020_CREATE_sp_SAI020_SAVE.sql</td><td>C</td><td>收銀台銷售發票修正（單筆）修改 / 刪除</td><td>SAI020</td></tr>
+    <tr><td><code>sp_SAI0207_INVOICE_FIX</code></td><td>SAI0207\SAI0207_CREATE_sp_SAI0207_INVOICE_FIX.sql</td><td>C</td><td>後台銷售發票號碼修正（整批）預覽 / 更新</td><td>SAI0207</td></tr>
+    <tr><td><code>sp_SAI0208_SAVE</code></td><td>SAI0208\SAI0208_CREATE_sp_SAI0208_SAVE.sql</td><td>C</td><td>補登機台（TL）發票起訖修正</td><td>SAI0208</td></tr>
+    <tr><td><code>sp_SAI0210_INVCHG_FIX</code></td><td>SAI0210\SAI0210_CREATE_sp_SAI0210_INVCHG_FIX.sql</td><td>C</td><td>換開發票號碼修正（整批）預覽 / 更新</td><td>SAI0210</td></tr>
+    <tr><td><code>sp_SAM060_SAVE</code></td><td>SAM060\SAM060_CREATE_sp_SAM060_SAVE.sql</td><td>C</td><td>部類別銷售補登（本次測試用過）</td><td>SAM060</td></tr>
+    <tr><td><code>sp_SAP040_SUM</code></td><td>SAP040\SAP040_CREATE_sp_SAP040_SUM.sql</td><td>B</td><td>收銀結帳總表上下表計算（R 報表預覽 / C 日關帳凍結）</td><td>SAP040、SMS050</td></tr>
+    <tr><td><code>sp_STB010_DAILY</code></td><td>STB010\STB010_CREATE_sp_STB010_DAILY.sql</td><td>B</td><td>銷售發票日結（D 一店一天 / L 發票捲使用情形回寫）</td><td>STB010</td></tr>
+    <tr><td><code>sp_STB0103_CHECK</code></td><td>STB0103\STB0103_CREATE_sp_STB0103_CHECK.sql</td><td>B</td><td>下表金額與申報金額明細（舊 SP sp_STB010_SAP040_CHECK 不動）</td><td>STB0103</td></tr>
+    <tr><td><code>sp_STB020_MON</code></td><td>STB020\STB020_CREATE_sp_STB020_MON.sql</td><td>B</td><td>銷售發票月結（會呼叫既有的 sp_STB020_CREATE_INVMON_H、sp_STB020_INVCHG；Gateway 帳號要有 DDL 權限）</td><td>STB020</td></tr>
+  </table>
+
+  <div class="note">
+    <b>注意</b>
+    <ul>
+      <li>除了 SAB020 兩支，其餘都是<b>新增的 SP，不改現有 SP</b>，VB6 可以並行使用。</li>
+      <li>SAB020 的兩支會<b>覆蓋既有的同名 SP</b>，正式環境執行前要先備份原本的 SP 定義。SAP040 / STB010 / STB020 / IVM110 / IVM410 如果正式環境已有同名 SP，也會被覆蓋，同樣先備份。</li>
+      <li>SP 都由中台透過 Gateway <code>api/data/procedure</code>（Transaction = true）呼叫，C# 呼叫的地方在各程式的 <code>_LDN\&lt;程式代號&gt;\&lt;程式代號&gt;_SQL.cs</code> 或 Controller。</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
